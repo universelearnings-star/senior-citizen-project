@@ -12,8 +12,6 @@ document.addEventListener("DOMContentLoaded", () => {
         foreground: arrival.querySelector(".foreground"),
         light: arrival.querySelector(".scene-light"),
         particles: arrival.querySelector(".scene-particles"),
-        gateLeft: arrival.querySelector(".gate-left"),
-        gateRight: arrival.querySelector(".gate-right")
     };
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const clamp = value => Math.min(1, Math.max(0, value));
@@ -32,7 +30,6 @@ document.addEventListener("DOMContentLoaded", () => {
     function render() {
         const progress = clamp((window.scrollY - start) / travel);
         const camera = ease(progress);
-        const gateOpen = ease(clamp((progress - .46) / .34));
         const atmosphere = ease(clamp((progress - .18) / .54));
 
         arrival.classList.toggle("is-in", progress < .28);
@@ -51,8 +48,6 @@ document.addEventListener("DOMContentLoaded", () => {
             layers.foreground.style.transform = `translate3d(0, ${(camera * 8).toFixed(2)}px, 0)`;
 
             // Gate transforms are rotation-only. Hinge placement belongs entirely to CSS.
-            layers.gateLeft.style.transform = `rotateY(${(-gateOpen * 70).toFixed(2)}deg)`;
-            layers.gateRight.style.transform = `rotateY(${(gateOpen * 70).toFixed(2)}deg)`;
             layers.light.style.opacity = (.16 + atmosphere * .58).toFixed(3);
             layers.particles.style.opacity = (ease(clamp((progress - .30) / .34)) * .52).toFixed(3);
         }
