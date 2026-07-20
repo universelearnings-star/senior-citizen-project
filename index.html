@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vanprasth — Where Life Finds Peace Again</title>
+  <meta name="description"
+    content="Vanprasth is a premium senior living community rooted in nature, wellness, spirituality and purposeful friendship. Life doesn't slow down here — it becomes more meaningful.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" href="favicon.ico">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="arrival.css">
+</head>
+
+<body>
+
+  <!-- Sun-arc day progress indicator (signature element) -->
+  <div class="day-arc" aria-hidden="true">
+    <svg viewBox="0 0 200 100" class="day-arc__svg">
+      <path id="arcPath" d="M 10 95 A 90 90 0 0 1 190 95" fill="none" stroke="currentColor" stroke-width="0.6"
+        opacity="0.35" />
+      <circle id="sunDot" cx="10" cy="95" r="3.2" fill="currentColor" />
+    </svg>
+    <span class="day-arc__label">A day at Vanprasth</span>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#top" class="nav__logo">Vanprasth<span class="nav__leaf">🌿</span></a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#why">Why Us</a>
+        <a href="#daily-life">Daily Life</a>
+        <a href="#wellness">Wellness</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#testimonials">Stories</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact" class="nav__cta">Contact</a>
+      </nav>
+      <button class="nav__burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ MOBILE MENU ============ -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#why">Why Us</a>
+    <a href="#daily-life">Daily Life</a>
+    <a href="#wellness">Wellness</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#testimonials">Stories</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__gradient" aria-hidden="true"></div>
+      <div class="hero__leaves" id="heroLeaves" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <p class="eyebrow fade-up">A quiet second chapter</p>
+        <h1 class="hero__title fade-up" data-delay="1">Where Life Finds<br>Peace Again</h1>
+        <p class="hero__sub fade-up" data-delay="2">
+          A community amid forest and open sky, built for those who have earned
+          the right to live slowly, deeply, and on their own terms.
+        </p>
+        <div class="hero__actions fade-up" data-delay="3">
+          <a href="#contact" class="btn btn--primary">Join Our Community</a>
+          <a href="#about" class="btn btn--ghost">Discover More</a>
+          <a href="#donate" class="btn btn--donate">Support Vanprasth</a>
+        </div>
+      </div>
+
+      <button class="scroll-indicator" id="scrollIndicator" aria-label="Scroll to explore">
+        <span class="scroll-indicator__line"></span>
+        <span class="scroll-indicator__text">Scroll</span>
+      </button>
+    </section>
+    <section class="arrival" id="arrival">
+
+      <div class="arrival-sticky">
+
+        <!-- ==========================
+             HERO
+        ========================== -->
+
+        <div class="arrival-header">
+
+          <div class="arrival-overlay">
+
+            <p class="arrival-tag arrival-reveal" style="--reveal-delay:0">
+              ARRIVING AT VANPRASTH
+            </p>
+
+            <h1>
+              <span class="arrival-line arrival-reveal" style="--reveal-delay:1">Every meaningful journey</span>
+              <br>
+              <span class="arrival-line arrival-reveal" style="--reveal-delay:2">begins with a quiet arrival.</span>
+            </h1>
+
+            <p class="arrival-description arrival-reveal" style="--reveal-delay:3">
+              Begin your journey
+            </p>
+
+            <p class="arrival-final-quote" aria-live="polite">
+              The gates are open. Come home to what matters.
+            </p>
+
+            <div class="arrival-scroll">
+
+              <div class="scroll-line">
+
+                <div class="scroll-dot"></div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="arrival-leaves" aria-hidden="true"></div>
+
+        </div>
+
+        <!-- ==========================
+             CINEMATIC SCENE
+        ========================== -->
+
+        <div class="arrival-scene">
+
+          <div class="scene-world">
+
+            <div class="scene-fog"></div>
+
+            <!-- SKY -->
+            <img class="scene-layer layer-sky" src="All-Images/sky.png" alt="" aria-hidden="true">
+
+            <!-- TREES -->
+            <img class="scene-layer layer-trees" src="All-Images/trees.png" alt="" aria-hidden="true">
+
+            <!-- COMMUNITY -->
+            <img class="scene-layer layer-background" src="All-Images/background.png" alt="" aria-hidden="true">
+
+            <!-- GATE FRAME -->
+            <img class="scene-layer gate-frame" src="All-Images/gate-frame.png" alt="" aria-hidden="true">
+
+            <!-- LEFT DOOR -->
+            <img class="scene-layer gate-left" src="All-Images/left-door.png" alt="" aria-hidden="true">
+
+            <!-- RIGHT DOOR -->
+            <img class="scene-layer gate-right" src="All-Images/right-door.png" alt="" aria-hidden="true">
+
+            <!-- FOREGROUND -->
+            <img class="scene-layer foreground" src="All-Images/foreground.png" alt="" aria-hidden="true">
+
+            <!-- LIGHT -->
+            <div class="scene-light"></div>
+
+            <!-- PARTICLES -->
+            <div class="scene-particles"></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="about">
+      <div class="container about__grid">
+        <div class="about__media reveal">
+          <div class="about__image about__image--1">
+            <img src="All-Images/about-main.jpg" alt="Luxury nature community at Vanprasth">
+          </div>
+          <div class="about__image about__image--2">
+            <img src="All-Images/about-detail.jpg" alt="Peaceful garden detail">
+          </div>
+          <div class="about__ring" aria-hidden="true"></div>
+        </div>
+        <div class="about__copy">
+          <p class="eyebrow reveal">Our Philosophy</p>
+          <h2 class="reveal">Vanprasth is not a place to retire from life.<br>It is a place to return to it.</h2>
+          <p class="reveal">
+            In the old Indian tradition, <em>Vanprastha</em> was the third stage of life —
+            a passage into the forest, away from noise, toward reflection and renewal.
+            We borrowed the name because we believe that spirit deserves a modern home.
+          </p>
+          <p class="reveal">
+            We are not a medical facility, and we are not a retirement institution.
+            We are a fellowship of people who have decided that the years ahead
+            are not a decline, but a season of their own — one worth living
+            with intention, surrounded by nature and by others who understand.
+          </p>
+          <div class="about__pillars reveal">
+            <div>
+              <span class="about__pillar-num">Our Mission</span>
+              <p>To give every resident a life of dignity, companionship and daily meaning.</p>
+            </div>
+            <div>
+              <span class="about__pillar-num">Our Vision</span>
+              <p>A world where growing older is something to look forward to, not away from.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY CHOOSE ============ -->
+    <section class="why" id="why">
+      <div class="container">
+        <p class="eyebrow reveal center">The Vanprasth Difference</p>
+        <h2 class="section-title reveal center">Why Families Choose Us</h2>
+
+        <div class="why__grid">
+          <article class="why-card reveal">
+            <div class="why-card__icon" data-icon="leaf"></div>
+            <h3>Peaceful Environment</h3>
+            <p>Forty acres of forest, birdsong and open sky — far from the city, close to everything that matters.</p>
+          </article>
+          <article class="why-card reveal">
+            <div class="why-card__icon" data-icon="people"></div>
+            <h3>Like-minded Community</h3>
+            <p>A fellowship of kindred spirits who share your era, your stories, and your sense of humour.</p>
+          </article>
+          <article class="why-card reveal">
+            <div class="why-card__icon" data-icon="tree"></div>
+            <h3>Nature Living</h3>
+            <p>Gardens to tend, trails to wander, and mornings that begin with mist instead of traffic.</p>
+          </article>
+          <article class="why-card reveal">
+            <div class="why-card__icon" data-icon="heart"></div>
+            <h3>Health &amp; Wellness</h3>
+            <p>Ayurvedic kitchens, daily movement and attentive care, woven quietly into everyday life.</p>
+          </article>
+          <article class="why-card reveal">
+            <div class="why-card__icon" data-icon="lotus"></div>
+            <h3>Meditation</h3>
+            <p>Dedicated pavilions for stillness, breathwork and the quiet practices you've always meant to return to.
+            </p>
+          </article>
+          <article class="why-card reveal">
+            <div class="why-card__icon" data-icon="sun"></div>
+            <h3>Purposeful Activities</h3>
+            <p>Workshops, crafts, mentoring and music — days shaped by curiosity, not by the clock.</p>
+          </article>
+          <article class="why-card reveal">
+            <div class="why-card__icon" data-icon="shield"></div>
+            <h3>Safety, Always</h3>
+            <p>Round-the-clock presence and thoughtful design, so independence never comes at the cost of security.</p>
+          </article>
+          <article class="why-card reveal">
+            <div class="why-card__icon" data-icon="hands"></div>
+            <h3>Respect &amp; Dignity</h3>
+            <p>Every resident is met as an equal, an elder, and an individual — never as a patient.</p>
+          </article>
+          <article class="why-card reveal">
+            <div class="why-card__icon" data-icon="compass"></div>
+            <h3>Purposeful Living</h3>
+            <p>A life still full of reasons to wake early — gardens to grow, students to teach, stories to tell.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ============ DAILY LIFE ============ -->
+    <section class="daily" id="daily-life">
+      <div class="container">
+        <p class="eyebrow reveal center">A Day at Vanprasth</p>
+        <h2 class="section-title reveal center">The Rhythm of an Ordinary Day, Made Extraordinary</h2>
+      </div>
+
+      <div class="daily__rows">
+        <div class="daily__row">
+          <div class="daily__media reveal-left daily__media--dawn">
+            <div class="daily__media reveal-left">
+              <img src="All-Images/morning-yoga.jpg"
+                alt="Senior citizens practicing morning yoga and enjoying tea in a peaceful garden at sunrise"
+                loading="lazy">
+            </div>
+          </div>
+          <div class="daily__copy reveal-right">
+            <span class="daily__time">6:30 AM</span>
+            <h3>Morning Yoga &amp; Tea Gatherings</h3>
+            <p>The day begins on the lawns, in the cool hush before sunrise — a shared practice, then tea passed hand to
+              hand as the light arrives.</p>
+          </div>
+        </div>
+
+        <div class="daily__row daily__row--reverse">
+          <div class="daily__media reveal-right daily__media--walk">
+            <div class="daily__media reveal-right">
+              <img src="All-Images/nature-walks.jpg"
+                alt="Senior citizens walking through lush gardens and enjoying gardening together" loading="lazy">
+            </div>
+          </div>
+          <div class="daily__copy reveal-left">
+            <span class="daily__time">8:00 AM</span>
+            <h3>Nature Walks &amp; Gardening</h3>
+            <p>Winding trails through the trees, and quiet hours in the community garden — hands in soil, watching
+              things grow again.</p>
+          </div>
+        </div>
+
+        <div class="daily__row">
+          <div class="daily__media reveal-left daily__media--music">
+            <div class="daily__media reveal-left">
+              <img src="All-Images/music.jpg"
+                alt="Senior citizens reading books, listening to music and meditating in a peaceful pavilion"
+                loading="lazy">
+            </div>
+          </div>
+          <div class="daily__copy reveal-right">
+            <span class="daily__time">4:00 PM</span>
+            <h3>Music, Reading &amp; Meditation</h3>
+            <p>Afternoons open into the library, the music room, or the meditation pavilion — whatever the day calls
+              for.</p>
+          </div>
+        </div>
+
+        <div class="daily__row daily__row--reverse">
+          <div class="daily__media reveal-right daily__media--dining">
+            <div class="daily__media reveal-right">
+              <img src="All-Images/community-dinner.jpg"
+                alt="Senior citizens sharing dinner and enjoying warm evening conversations together" loading="lazy">
+            </div>
+          </div>
+          <div class="daily__copy reveal-left">
+            <span class="daily__time">7:30 PM</span>
+            <h3>Community Dining &amp; Evening Conversations</h3>
+            <p>Meals shared at long wooden tables, festivals marked together, and evenings that end in conversation, not
+              solitude.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WELLNESS ============ -->
+    <section class="wellness" id="wellness">
+      <div class="container">
+        <p class="eyebrow reveal center">Care, Without the Clinic</p>
+        <h2 class="section-title reveal center">Wellness Woven Into Everyday Life</h2>
+
+        <div class="wellness__grid">
+          <div class="wellness-card reveal">
+            <h3>Healthy Food</h3>
+            <p>Seasonal, home-style meals prepared with Ayurvedic balance and genuine care.</p>
+          </div>
+          <div class="wellness-card reveal">
+            <h3>Medical Support</h3>
+            <p>Qualified physicians and nursing staff available on-campus, quietly present, never intrusive.</p>
+          </div>
+          <div class="wellness-card reveal">
+            <h3>Fitness &amp; Movement</h3>
+            <p>Gentle strength training, walking clubs and physiotherapy tailored to every body.</p>
+          </div>
+          <div class="wellness-card reveal">
+            <h3>Meditation &amp; Mind</h3>
+            <p>Guided practices for stillness, breath and clarity, held daily in dedicated spaces.</p>
+          </div>
+          <div class="wellness-card reveal">
+            <h3>Mental Wellbeing</h3>
+            <p>Counselling and companionship that honour emotional health as much as physical health.</p>
+          </div>
+          <div class="wellness-card reveal">
+            <h3>Emergency Care</h3>
+            <p>Round-the-clock response systems and a trained team, always close at hand.</p>
+          </div>
+          <div class="wellness-card reveal">
+            <h3>Personal Assistance</h3>
+            <p>Discreet help with daily living, exactly as much or as little as is ever needed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section class="gallery" id="gallery">
+      <div class="container">
+        <p class="eyebrow reveal center">Glimpses of Vanprasth</p>
+        <h2 class="section-title reveal center">A Life Worth Seeing</h2>
+      </div>
+
+      <div class="gallery__grid">
+
+        <!-- Morning Gardens -->
+        <div class="gallery__item reveal gallery__item--tall">
+          <img src="All-Images/morning-gardens.jpg" alt="Morning Gardens">
+          <span>Morning Gardens</span>
+        </div>
+
+        <!-- Reading Library -->
+        <div class="gallery__item reveal">
+          <img src="All-Images/reading-library.jpg" alt="Reading Library">
+          <span>The Reading Library</span>
+        </div>
+
+        <!-- Meditation Pavilion -->
+        <div class="gallery__item reveal">
+          <img src="All-Images/meditation-pavilion.jpg" alt="Meditation Pavilion">
+          <span>Meditation Pavilion</span>
+        </div>
+
+        <!-- Community Architecture -->
+        <div class="gallery__item reveal gallery__item--wide">
+          <img src="All-Images/community-architecture.jpg" alt="Community Architecture">
+          <span>Community Architecture</span>
+        </div>
+
+        <!-- Forest Walking Paths -->
+        <div class="gallery__item reveal">
+          <img src="All-Images/forest-walking.jpg" alt="Forest Walking Paths">
+          <span>Forest Walking Paths</span>
+        </div>
+
+        <!-- Evening Courtyard -->
+        <div class="gallery__item reveal gallery__item--tall">
+          <img src="All-Images/evening-courtyard.jpg" alt="Evening Courtyard">
+          <span>Evening Courtyard</span>
+        </div>
+
+        <div class="gallery__quote reveal">
+          <div class="gallery__quote reveal">
+            <div class="gallery__leaf">
+
+              <svg viewBox="0 0 120 180">
+
+                <path d="M60 10
+C95 40 105 90 80 150
+C72 170 58 175 45 165
+C20 145 18 95 60 10Z" fill="none" stroke="currentColor" stroke-width="2" />
+
+                <path d="M60 18
+L56 160" fill="none" stroke="currentColor" stroke-width="2" />
+
+              </svg>
+              <div class="botanical-branch">
+
+                <svg viewBox="0 0 300 500">
+
+                  <path d="M220 470
+C200 420 205 350 175 300
+C150 255 165 180 130 135
+C105 100 120 55 95 20" fill="none" stroke="#87956E" stroke-width="2" />
+
+                  <ellipse cx="170" cy="300" rx="10" ry="22" transform="rotate(-35 170 300)" fill="#87956E" />
+
+                  <ellipse cx="190" cy="250" rx="10" ry="22" transform="rotate(25 190 250)" fill="#87956E" />
+
+                  <ellipse cx="145" cy="185" rx="10" ry="22" transform="rotate(-30 145 185)" fill="#87956E" />
+
+                  <ellipse cx="165" cy="120" rx="10" ry="22" transform="rotate(35 165 120)" fill="#87956E" />
+
+                  <ellipse cx="110" cy="65" rx="10" ry="22" transform="rotate(-30 110 65)" fill="#87956E" />
+
+                </svg>
+
+              </div>
+            </div>
+
+
+            <span class="gallery__quote-line"></span>
+
+            <h3>
+              These aren't photographs.<br>
+              They're quiet moments waiting to become memories.
+            </h3>
+
+            <p>
+              At <strong>Vanprasth🌿</strong>, every sunrise,
+              every pathway, every conversation,
+              and every quiet evening is thoughtfully
+              designed to bring peace,
+              friendship and belonging.
+            </p>
+
+          </div>
+        </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="testimonials" id="testimonials">
+      <div class="container">
+        <p class="eyebrow reveal center">In Their Words</p>
+        <h2 class="section-title reveal center">Stories From Our Residents</h2>
+
+        <div class="testimonials__track">
+          <article class="testimonial-card reveal">
+            <p class="testimonial-card__quote">"I came here expecting to slow down. Instead, I started painting again,
+              for the first time in thirty years."</p>
+            <div class="testimonial-card__person">
+              <div class="testimonial-card__avatar" data-name="RM"></div>
+              <div>
+                <strong>Radhika Menon</strong>
+                <span>68, Kerala · Resident since 2023</span>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial-card reveal">
+            <p class="testimonial-card__quote">"My children worried I'd be lonely. I've never had more people to have
+              breakfast with in my life."</p>
+            <div class="testimonial-card__person">
+              <div class="testimonial-card__avatar" data-name="AS"></div>
+              <div>
+                <strong>Arvind Sharma</strong>
+                <span>74, Delhi · Resident since 2022</span>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial-card reveal">
+            <p class="testimonial-card__quote">"The mornings here feel like the mornings of my childhood — mist,
+              birdsong, and no hurry at all."</p>
+            <div class="testimonial-card__person">
+              <div class="testimonial-card__avatar" data-name="LF"></div>
+              <div>
+                <strong>Lourdes Fernandes</strong>
+                <span>71, Goa · Resident since 2024</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq" id="faq">
+      <div class="container container--narrow">
+        <p class="eyebrow reveal center">Common Questions</p>
+        <h2 class="section-title reveal center">Everything You'd Want to Know</h2>
+
+        <div class="accordion reveal">
+          <div class="accordion__item">
+            <button class="accordion__trigger" aria-expanded="false">
+              <span>How does membership at Vanprasth work?</span>
+              <span class="accordion__icon"></span>
+            </button>
+            <div class="accordion__panel">
+              <p>Membership begins with a visit and a conversation with our residency team, followed by a simple
+                application and a trial stay, so every family can decide with full confidence before moving in.</p>
+            </div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__trigger" aria-expanded="false">
+              <span>What safety measures are in place?</span>
+              <span class="accordion__icon"></span>
+            </button>
+            <div class="accordion__panel">
+              <p>Our campus has round-the-clock staff presence, emergency response systems in every residence, and
+                fall-safe design throughout, all without ever feeling institutional.</p>
+            </div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__trigger" aria-expanded="false">
+              <span>What medical facilities are available on campus?</span>
+              <span class="accordion__icon"></span>
+            </button>
+            <div class="accordion__panel">
+              <p>A resident physician, nursing staff and physiotherapy team are available daily, with tie-ups to nearby
+                multi-specialty hospitals for anything beyond routine care.</p>
+            </div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__trigger" aria-expanded="false">
+              <span>What do the accommodations look like?</span>
+              <span class="accordion__icon"></span>
+            </button>
+            <div class="accordion__panel">
+              <p>Private cottages and suites with garden views, designed with senior-friendly layouts, natural light,
+                and warm, non-clinical interiors.</p>
+            </div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__trigger" aria-expanded="false">
+              <span>What kind of activities can residents expect?</span>
+              <span class="accordion__icon"></span>
+            </button>
+            <div class="accordion__panel">
+              <p>Daily yoga, gardening, music, craft workshops, spiritual discourse, festival celebrations, and open
+                studios — shaped around what our residents love, not a fixed schedule.</p>
+            </div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__trigger" aria-expanded="false">
+              <span>Can family and friends visit?</span>
+              <span class="accordion__icon"></span>
+            </button>
+            <div class="accordion__panel">
+              <p>Always. Vanprasth welcomes visitors daily, with guest cottages available for family who wish to stay
+                longer.</p>
+            </div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__trigger" aria-expanded="false">
+              <span>How is pricing structured?</span>
+              <span class="accordion__icon"></span>
+            </button>
+            <div class="accordion__panel">
+              <p>Pricing depends on residence type and care level. Our team prepares a personalised proposal after
+                understanding your family's specific needs.</p>
+            </div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__trigger" aria-expanded="false">
+              <span>What does community life really feel like here?</span>
+              <span class="accordion__icon"></span>
+            </button>
+            <div class="accordion__panel">
+              <p>Warm, unhurried, and genuinely social — most residents describe it less like an institution and more
+                like an extended family that happened to find each other later in life.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+      <div class="container contact__grid">
+        <div class="contact__info reveal">
+          <p class="eyebrow">Begin the Conversation</p>
+          <h2>Come Walk the Grounds With Us</h2>
+          <p class="contact__lead">The best way to understand Vanprasth is to visit. Reach out, and we'll arrange a
+            quiet morning for you and your family.</p>
+
+          <ul class="contact__details">
+            <li><span>Location</span>Vanprasth Community, Coonoor Hills, Tamil Nadu</li>
+            <li><span>Email</span>hello@vanprasth.com</li>
+            <li><span>Phone</span>+91 98765 43210</li>
+          </ul>
+
+          <div class="contact__map" aria-label="Map placeholder">
+            <span>Map preview</span>
+          </div>
+        </div>
+
+        <form class="contact__form reveal" id="contactForm">
+          <div class="form-row">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" required autocomplete="name">
+          </div>
+          <div class="form-row">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+          </div>
+          <div class="form-row">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel">
+          </div>
+          <div class="form-row">
+            <label for="message">Tell us about your family</label>
+            <textarea id="message" name="message" rows="4"></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">Request a Visit</button>
+          <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ DONATE ============ -->
+    <section class="donate" id="donate">
+      <div class="donate__glow" aria-hidden="true"></div>
+      <div class="container donate__inner">
+        <p class="eyebrow reveal center">Give Back</p>
+        <h2 class="section-title reveal center">Support Vanprasth</h2>
+        <p class="donate__lead reveal">
+          Every gift becomes part of someone's quiet morning here — a warm meal, a tended garden,
+          a hand held a little longer. Your generosity helps us welcome more elders into a home
+          built on dignity, community and peace.
+        </p>
+        <a href="#contact" class="btn btn--primary donate__cta reveal">Donate Now</a>
+
+        <div class="donate__cards">
+          <article class="donate-card reveal">
+            <div class="donate-card__icon"></div>
+            <h3>Living Spaces</h3>
+            <p>Funds cottages, common rooms and quiet corners designed for comfort, safety and dignity.</p>
+          </article>
+          <article class="donate-card reveal">
+            <div class="donate-card__icon"></div>
+            <h3>Wellness &amp; Care</h3>
+            <p>Supports Ayurvedic meals, daily wellness routines and attentive, round-the-clock care.</p>
+          </article>
+          <article class="donate-card reveal">
+            <div class="donate-card__icon"></div>
+            <h3>Community Life</h3>
+            <p>Sustains gardens, workshops and shared gatherings that keep every day purposeful.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <span class="footer__logo">Vanprasth🌿</span>
+        <p>Life doesn't slow down here. It becomes more meaningful.</p>
+      </div>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#about">About</a>
+        <a href="#why">Why Us</a>
+        <a href="#wellness">Wellness</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="footer__social" aria-label="Social media">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="YouTube">YT</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© 2026 Vanprasth. All rights reserved.</p>
+    </div>
+  </footer>
+  <!-- Main Website -->
+  <script src="script.js"></script>
+  <script src="arrival.js"></script>
+</body>
+
+</html>
