@@ -32,6 +32,8 @@
 
     background: var(--arrival-bg);
 
+    margin-top: 250px;
+
     height: 320vh;
 
     overflow: hidden;
@@ -287,6 +289,27 @@
 /* ==========================================================
    HERO
    ========================================================== */
+.arrival-header {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding-top: 4rem;
+
+    padding-bottom: 6rem;
+
+    z-index: 20;
+
+    pointer-events: none;
+
+}
 
 .arrival-overlay {
 
@@ -314,6 +337,8 @@
 
     pointer-events: none;
 
+    margin: auto;
+
 }
 
 .arrival-tag {
@@ -330,6 +355,11 @@
 
     margin-bottom: 28px;
 
+}
+
+.arrival-tag {
+    color: rgba(255, 255, 255, .82);
+    letter-spacing: .28em;
 }
 
 .arrival-overlay h1 {
@@ -352,17 +382,22 @@
 
     margin-inline: auto;
 
-    line-height: 1.18;
 
     color: var(--arrival-text);
 
     font-size: clamp(3.5rem, 5.2vw, 6.2rem);
 
     text-shadow:
+        0 2px 8px rgba(0, 0, 0, .30),
+        0 12px 35px rgba(0, 0, 0, .40);
+    color: #F8F4EC;
 
-        0 4px 18px rgba(255, 255, 255, .35);
 
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: .95;
 }
+
 
 .arrival-subtitle {
 
@@ -1067,14 +1102,24 @@
             rgba(18, 18, 18, 0) 100%);
 }
 
+.arrival-final-quote {
+
+    color: #F8F5EF;
+
+    font-size: 2.2rem;
+
+    font-style: italic;
+
+    text-shadow: 0 3px 12px rgba(0, 0, 0, .45);
+
+}
+
 /* ==========================================================
    CINEMATIC TRANSITIONS
    ========================================================== */
 
 .scene-world,
-.scene-layer,
-.gate-left,
-.gate-right {
+.scene-layer {
 
     /* transform is driven every frame by arrival.js (already eased there),
        so no transition on transform here — it would add input lag on top
@@ -1669,7 +1714,7 @@
 
 @media(max-width:680px) {
     .arrival-header {
-        padding: 21px 20px
+        padding: 5rem 20px
     }
 
     .quiet-link {
@@ -1937,17 +1982,7 @@
 }
 
 /* Preserve the full-canvas gate artwork in the exact frame alignment. */
-.gate-frame,
-.gate-left,
-.gate-right {
-    left: 50%;
-    bottom: 0;
-    inset: auto auto 0 50%;
-    width: 74%;
-    height: auto;
-    object-fit: contain;
-    object-position: center bottom;
-}
+
 
 .layer-sky {
     z-index: 1;
