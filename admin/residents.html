@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Residents | Vanprasth CRM</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+<div class="brand">🌿 Vanprasth CRM</div>
+<nav>
+<a href="index.html">Dashboard</a>
+<a href="registrations.html">Registrations</a>
+<a href="residents.html" class="active">Residents</a>
+<a href="donations.html">Donations</a>
+<a href="visits.html">Visits</a>
+<a href="analytics.html">Analytics</a>
+<a href="settings.html">Settings</a>
+</nav>
+</aside>
+
+<main class="content">
+
+<header class="topbar">
+<h1>Residents</h1>
+<button id="addBtn">+ Add Resident</button>
+</header>
+
+<section class="panel">
+
+<div class="filters-row">
+
+<input type="text" id="searchInput" placeholder="Search by name or phone...">
+
+<select id="bloodGroupFilter">
+<option value="">All Blood Groups</option>
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>AB+</option>
+<option>AB-</option>
+<option>O+</option>
+<option>O-</option>
+</select>
+
+<input type="text" id="roomFilter" placeholder="Room No.">
+
+<select id="statusFilter">
+<option value="">All Status</option>
+<option>Active</option>
+<option>Discharged</option>
+<option>Deceased</option>
+</select>
+
+<button type="button" id="clearFiltersBtn">Clear</button>
+
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Photo</th>
+<th>Full Name</th>
+<th>Phone</th>
+<th>Blood Group</th>
+<th>Room</th>
+<th>Admission Date</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="residentsBody">
+<tr><td colspan="8">Loading...</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="pagination">
+<button type="button" id="prevPageBtn">← Prev</button>
+<span id="pageInfo">Page 1</span>
+<button type="button" id="nextPageBtn">Next →</button>
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+<script type="module" src="js/residents.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rooms | Vanprasth CRM</title>
+<link rel="stylesheet" href="css/admin.css">
+<style>
+/* ==========================================================
+   ROOMS MODULE (extends existing design system)
+   NOTE: fold this block into admin.css if you'd like it
+   available globally instead of only on this page.
+========================================================== */
+
+.badge{
+    display:inline-block;
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:.78rem;
+    font-weight:600;
+    letter-spacing:.2px;
+}
+
+.badge-available{background:rgba(125,220,155,.15);color:var(--accent2);}
+.badge-full{background:rgba(224,102,102,.15);color:#e06666;}
+.badge-empty{background:rgba(151,168,184,.15);color:var(--muted);}
+
+.occ-bar{
+    width:100%;
+    height:6px;
+    border-radius:6px;
+    background:var(--panel2);
+    overflow:hidden;
+    margin-top:6px;
+}
+
+.occ-bar-fill{
+    height:100%;
+    background:var(--accent);
+    transition:width var(--transition);
+}
+
+.occ-bar-fill.full{background:#e06666;}
+
+.occ-cell{min-width:120px;}
+.occ-text{font-size:.8rem;color:var(--muted);}
+
+/* Modal */
+
+.modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:100;
+}
+
+.modal-overlay.open{display:flex;}
+
+.modal{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    width:100%;
+    max-width:520px;
+    max-height:90vh;
+    overflow-y:auto;
+    padding:26px;
+}
+
+.modal.modal-wide{max-width:680px;}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:20px;
+}
+
+.modal-header h2{font-size:1.3rem;}
+.modal-sub{color:var(--muted);font-size:.85rem;margin-top:4px;}
+
+.modal-close{
+    border:none;
+    background:var(--panel2);
+    color:var(--text);
+    width:34px;
+    height:34px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:1rem;
+}
+
+.modal-close:hover{background:var(--accent);color:white;}
+
+.form-row{margin-bottom:16px;}
+
+.form-row label{
+    display:block;
+    margin-bottom:6px;
+    font-size:.85rem;
+    color:var(--muted);
+}
+
+.form-row input,
+.form-row select{
+    width:100%;
+    background:var(--panel2);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:12px 14px;
+    border-radius:12px;
+    font-size:.9rem;
+}
+
+.form-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:12px;
+    margin-top:22px;
+}
+
+.btn-primary{
+    border:none;
+    background:var(--accent);
+    color:white;
+    padding:12px 20px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:.9rem;
+    transition:var(--transition);
+}
+
+.btn-primary:hover{background:var(--accent2);}
+
+.btn-secondary{
+    border:none;
+    background:var(--panel2);
+    color:var(--text);
+    padding:12px 20px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:.9rem;
+    transition:var(--transition);
+}
+
+.btn-secondary:hover{background:rgba(255,255,255,.1);}
+
+.manage-stats{
+    display:flex;
+    gap:14px;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+}
+
+.manage-stat{
+    background:var(--panel2);
+    border-radius:12px;
+    padding:12px 16px;
+    flex:1;
+    min-width:100px;
+}
+
+.manage-stat span{
+    display:block;
+    color:var(--muted);
+    font-size:.75rem;
+    margin-bottom:4px;
+}
+
+.manage-stat strong{font-size:1.2rem;color:var(--accent2);}
+
+.manage-section{margin-bottom:22px;}
+.manage-section h3{font-size:.95rem;margin-bottom:12px;color:var(--text);}
+
+.occupant-row,
+.candidate-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:var(--panel2);
+    border-radius:12px;
+    padding:10px 14px;
+    margin-bottom:8px;
+}
+
+.occupant-row .who,
+.candidate-row .who{display:flex;flex-direction:column;}
+.occupant-row .who small,
+.candidate-row .who small{color:var(--muted);}
+
+.empty-note{color:var(--muted);font-size:.85rem;padding:8px 2px;}
+
+#assignSearchInput{margin-bottom:12px;}
+
+.candidate-list,
+.occupant-list{max-height:220px;overflow-y:auto;}
+
+.row-actions button.danger:hover{background:#e06666;}
+.row-actions button.primary:hover{background:var(--accent);}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+<div class="brand">🌿 Vanprasth CRM</div>
+<nav>
+<a href="index.html">Dashboard</a>
+<a href="registrations.html">Registrations</a>
+<a href="residents.html">Residents</a>
+<a href="rooms.html" class="active">Rooms</a>
+<a href="donations.html">Donations</a>
+<a href="visits.html">Visits</a>
+<a href="analytics.html">Analytics</a>
+<a href="settings.html">Settings</a>
+</nav>
+</aside>
+
+<main class="content">
+
+<header class="topbar">
+<h1>Rooms</h1>
+<button type="button" id="addRoomBtn">+ Add Room</button>
+</header>
+
+<section class="cards" id="statsCards">
+<div class="card">
+<h3>Total Rooms</h3>
+<h2 id="statTotalRooms">-</h2>
+</div>
+<div class="card">
+<h3>Total Capacity</h3>
+<h2 id="statTotalCapacity">-</h2>
+</div>
+<div class="card">
+<h3>Occupied Beds</h3>
+<h2 id="statOccupied">-</h2>
+</div>
+<div class="card">
+<h3>Available Beds</h3>
+<h2 id="statAvailable">-</h2>
+</div>
+</section>
+
+<section class="panel">
+
+<div class="filters-row">
+<input type="text" id="searchInput" placeholder="Search by room number...">
+
+<select id="statusFilter">
+<option value="">All Status</option>
+<option value="available">Available</option>
+<option value="full">Full</option>
+<option value="empty">Empty</option>
+</select>
+
+<button type="button" id="clearFiltersBtn">Clear</button>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Room No.</th>
+<th>Capacity</th>
+<th>Occupied</th>
+<th>Available</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="roomsBody">
+<tr><td colspan="6">Loading...</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="pagination">
+<button type="button" id="prevPageBtn">← Prev</button>
+<span id="pageInfo">Page 1</span>
+<button type="button" id="nextPageBtn">Next →</button>
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+<!-- Add / Edit Room Modal -->
+<div class="modal-overlay" id="roomModalOverlay">
+<div class="modal">
+<div class="modal-header">
+<div>
+<h2 id="roomModalTitle">Add Room</h2>
+<div class="modal-sub">Create or update a room record.</div>
+</div>
+<button type="button" class="modal-close" id="roomModalCloseBtn">✕</button>
+</div>
+
+<form id="roomForm">
+<input type="hidden" id="roomId">
+<div class="form-row">
+<label for="roomNumberInput">Room Number</label>
+<input type="text" id="roomNumberInput" required placeholder="e.g. 101">
+</div>
+<div class="form-row">
+<label for="roomCapacityInput">Capacity</label>
+<input type="number" id="roomCapacityInput" min="1" required placeholder="e.g. 2">
+</div>
+<div class="form-actions">
+<button type="button" class="btn-secondary" id="roomFormCancelBtn">Cancel</button>
+<button type="submit" class="btn-primary">Save Room</button>
+</div>
+</form>
+</div>
+</div>
+
+<!-- Manage / Assign Modal -->
+<div class="modal-overlay" id="manageModalOverlay">
+<div class="modal modal-wide">
+<div class="modal-header">
+<div>
+<h2 id="manageModalTitle">Manage Room</h2>
+<div class="modal-sub" id="manageModalSub"></div>
+</div>
+<button type="button" class="modal-close" id="manageModalCloseBtn">✕</button>
+</div>
+
+<div class="manage-stats">
+<div class="manage-stat"><span>Capacity</span><strong id="manageCapacity">-</strong></div>
+<div class="manage-stat"><span>Occupied</span><strong id="manageOccupied">-</strong></div>
+<div class="manage-stat"><span>Available</span><strong id="manageAvailable">-</strong></div>
+</div>
+
+<div class="manage-section">
+<h3>Current Residents</h3>
+<div class="occupant-list" id="occupantList"></div>
+</div>
+
+<div class="manage-section">
+<h3>Assign Resident</h3>
+<input type="text" id="assignSearchInput" placeholder="Search unassigned active residents...">
+<div class="candidate-list" id="candidateList"></div>
+</div>
+
+</div>
+</div>
+
+<script type="module" src="js/rooms.js"></script>
+
+</body>
+</html>

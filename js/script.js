@@ -137,18 +137,9 @@
         });
     });
 
-    /* ---------- CONTACT FORM (front-end only) ---------- */
-    const contactForm = document.getElementById("contactForm");
-    const formNote = document.getElementById("formNote");
-
-    contactForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = contactForm.name.value.trim();
-        formNote.textContent = name
-            ? `Thank you, ${name}. Our team will reach out within one business day.`
-            : "Thank you. Our team will reach out within one business day.";
-        contactForm.reset();
-    });
+    /* ---------- CONTACT FORM ----------
+       Handled by js/registration.js (Supabase submission).
+    ------------------------------------- */
 
     /* ---------- LAZY LOAD (for any future <img data-src>) ---------- */
     const lazyImages = document.querySelectorAll("img[data-src]");

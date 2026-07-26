@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Calendar — Vanprasth CRM</title>
+<link rel="stylesheet" href="css/admin.css" />
+<style>
+  /* ---------------------------------------------------------
+     CALENDAR MODULE (extends existing design system — no
+     new tokens, reuses --panel, --panel2, --accent, --border, etc.)
+  --------------------------------------------------------- */
+
+  .calendar-layout{
+      display:grid;
+      grid-template-columns:1fr 340px;
+      gap:20px;
+      align-items:start;
+  }
+
+  @media(max-width:1200px){
+      .calendar-layout{
+          grid-template-columns:1fr;
+      }
+  }
+
+  .cal-nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:20px;
+  }
+
+  .cal-nav .cal-nav-btns{
+      display:flex;
+      gap:10px;
+      align-items:center;
+  }
+
+  .cal-nav button{
+      border:none;
+      background:var(--panel2);
+      color:var(--text);
+      padding:10px 16px;
+      border-radius:12px;
+      cursor:pointer;
+      transition:var(--transition);
+      font-size:.9rem;
+  }
+
+  .cal-nav button:hover{
+      background:var(--accent);
+      color:white;
+  }
+
+  .cal-nav h2{
+      font-size:1.4rem;
+  }
+
+  .cal-grid{
+      display:grid;
+      grid-template-columns:repeat(7,1fr);
+      gap:8px;
+  }
+
+  .cal-weekday{
+      text-align:center;
+      color:var(--muted);
+      font-size:.8rem;
+      font-weight:600;
+      padding:6px 0 12px;
+  }
+
+  .cal-cell{
+      background:var(--panel2);
+      border:1px solid var(--border);
+      border-radius:14px;
+      min-height:92px;
+      padding:10px;
+      cursor:pointer;
+      transition:var(--transition);
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+  }
+
+  .cal-cell:hover{
+      border-color:var(--accent);
+  }
+
+  .cal-cell.cal-empty{
+      background:transparent;
+      border:none;
+      cursor:default;
+  }
+
+  .cal-cell.cal-empty:hover{
+      border:none;
+  }
+
+  .cal-cell.cal-today{
+      border:1px solid var(--accent);
+      box-shadow:0 0 0 1px var(--accent) inset;
+  }
+
+  .cal-cell.cal-selected{
+      background:rgba(99,178,123,0.18);
+      border-color:var(--accent2);
+  }
+
+  .cal-daynum{
+      font-size:.95rem;
+      font-weight:600;
+      color:var(--text);
+  }
+
+  .cal-today .cal-daynum{
+      color:var(--accent2);
+  }
+
+  .cal-dots{
+      display:flex;
+      gap:4px;
+      flex-wrap:wrap;
+      margin-top:auto;
+  }
+
+  .cal-dot{
+      width:8px;
+      height:8px;
+      border-radius:50%;
+  }
+
+  .cal-dot.Scheduled{ background:var(--accent2); }
+  .cal-dot.Completed{ background:#7ddc9b; }
+  .cal-dot.Cancelled{ background:#ff8080; }
+
+  .cal-more{
+      font-size:.72rem;
+      color:var(--muted);
+  }
+
+  /* Side panel lists */
+
+  .visit-list{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      max-height:520px;
+      overflow-y:auto;
+  }
+
+  .visit-list-item{
+      background:var(--panel2);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:14px;
+  }
+
+  .visit-list-item .vli-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:10px;
+      margin-bottom:8px;
+  }
+
+  .visit-list-item .vli-name{
+      font-weight:600;
+  }
+
+  .visit-list-item .vli-meta{
+      color:var(--muted);
+      font-size:.82rem;
+      margin-bottom:10px;
+  }
+
+  .visit-list-empty{
+      color:var(--muted);
+      font-size:.9rem;
+      padding:20px 0;
+      text-align:center;
+  }
+
+  .panel-header-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:20px;
+  }
+
+  .panel-header-row h2{
+      margin-bottom:0;
+  }
+
+  .badge-pill{
+      background:var(--panel2);
+      color:var(--muted);
+      font-size:.78rem;
+      padding:4px 10px;
+      border-radius:20px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">Vanprasth</div>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="residents.html">Residents</a>
+      <a href="visits.html">Visits</a>
+      <a href="calendar.html" class="active">Calendar</a>
+    </nav>
+    <div class="logout" style="margin-top:auto;">
+      <a href="login.html">Logout</a>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="content">
+    <div class="topbar">
+      <h1>Calendar</h1>
+      <div class="profile">
+        <div class="avatar">A</div>
+      </div>
+    </div>
+
+    <!-- Dashboard cards -->
+    <section class="cards">
+      <div class="card">
+        <h3>Today's Visits</h3>
+        <h2 id="todayCountCard">0</h2>
+        <p>Scheduled for today</p>
+      </div>
+      <div class="card">
+        <h3>This Week</h3>
+        <h2 id="weekCountCard">0</h2>
+        <p>Visits in the next 7 days</p>
+      </div>
+      <div class="card">
+        <h3>Upcoming</h3>
+        <h2 id="upcomingCountCard">0</h2>
+        <p>All future scheduled visits</p>
+      </div>
+      <div class="card">
+        <h3>This Month</h3>
+        <h2 id="monthCountCard">0</h2>
+        <p>Total visits in current month</p>
+      </div>
+    </section>
+
+    <div class="calendar-layout">
+
+      <!-- Monthly calendar -->
+      <div class="panel">
+        <div class="cal-nav">
+          <div class="cal-nav-btns">
+            <button id="prevMonthBtn">&larr; Prev</button>
+            <button id="todayBtn">Today</button>
+            <button id="nextMonthBtn">Next &rarr;</button>
+          </div>
+          <h2 id="monthLabel">Month Year</h2>
+        </div>
+        <div class="cal-grid" id="calWeekdays"></div>
+        <div class="cal-grid" id="calGrid" style="margin-top:8px;"></div>
+      </div>
+
+      <!-- Side column: Selected day + Upcoming -->
+      <div>
+        <div class="panel">
+          <div class="panel-header-row">
+            <h2 id="selectedDateLabel">Select a date</h2>
+            <span class="badge-pill" id="selectedDateCount">0 visits</span>
+          </div>
+          <div class="visit-list" id="dayVisitList">
+            <div class="visit-list-empty">Click a date on the calendar to see its visits.</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header-row">
+            <h2>Upcoming Visits</h2>
+            <span class="badge-pill">Next 5</span>
+          </div>
+          <div class="visit-list" id="upcomingVisitList">
+            <div class="visit-list-empty">Loading...</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Edit Visit panel (reused for Edit / View, hidden until needed) -->
+    <div class="panel" id="visitFormPanel" style="display:none;">
+      <h2 id="formTitle">Edit Visit</h2>
+
+      <div class="filters-row" style="flex-direction:column;align-items:stretch;">
+        <label for="resident_id" style="color:var(--muted);font-size:.85rem;">Resident</label>
+        <select id="resident_id"></select>
+
+        <label for="visit_date" style="color:var(--muted);font-size:.85rem;margin-top:10px;">Date</label>
+        <input type="date" id="visit_date" />
+
+        <label for="visit_time" style="color:var(--muted);font-size:.85rem;margin-top:10px;">Time</label>
+        <input type="time" id="visit_time" />
+
+        <label for="volunteer" style="color:var(--muted);font-size:.85rem;margin-top:10px;">Volunteer</label>
+        <input type="text" id="volunteer" placeholder="Volunteer name" />
+
+        <label for="status" style="color:var(--muted);font-size:.85rem;margin-top:10px;">Status</label>
+        <select id="status">
+          <option value="Scheduled">Scheduled</option>
+          <option value="Completed">Completed</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+
+        <label for="notes" style="color:var(--muted);font-size:.85rem;margin-top:10px;">Notes</label>
+        <textarea id="notes" rows="3" style="background:var(--panel2);border:1px solid var(--border);color:var(--text);padding:12px 14px;border-radius:12px;font-size:.9rem;font-family:inherit;"></textarea>
+      </div>
+
+      <div class="actions" style="margin-top:20px;">
+        <button id="saveVisitBtn">Save Visit</button>
+        <button id="cancelVisitBtn" style="background:var(--panel2);color:var(--text);">Cancel</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script type="module" src="js/calendar.js"></script>
+</body>
+</html>

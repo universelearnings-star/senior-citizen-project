@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Registration | Vanprasth CRM</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+<div class="brand">🌿 Vanprasth CRM</div>
+<nav>
+<a href="index.html">Dashboard</a>
+<a href="registrations.html" class="active">Registrations</a>
+<a href="donations.html">Donations</a>
+</nav>
+</aside>
+
+<main class="content">
+
+<header class="topbar">
+<h1>Edit Registration</h1>
+<a href="registrations.html">← Back</a>
+</header>
+
+<section class="panel">
+
+<form id="editForm">
+
+<label>Full Name</label>
+<input id="full_name" required>
+
+<label>Email</label>
+<input id="email" type="email">
+
+<label>Phone</label>
+<input id="phone">
+
+<label>Age</label>
+<input id="age" type="number">
+
+<label>Gender</label>
+<select id="gender">
+<option value="">Select</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<label>Address</label>
+<textarea id="address" rows="3"></textarea>
+
+<label>Emergency Contact</label>
+<input id="emergency_contact">
+
+<label>Health Notes</label>
+<textarea id="health_notes" rows="3"></textarea>
+
+<label>Status</label>
+<select id="status">
+<option>New</option>
+<option>Contacted</option>
+<option>Visit Scheduled</option>
+<option>Completed</option>
+</select>
+
+<div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+<button type="submit">💾 Save Changes</button>
+<button type="button" id="cancelBtn">Cancel</button>
+</div>
+
+</form>
+
+</section>
+
+</main>
+
+</div>
+
+<script type="module" src="js/registration-edit.js"></script>
+
+</body>
+</html>

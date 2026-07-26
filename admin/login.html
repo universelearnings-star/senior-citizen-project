@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vanprasth Admin Login</title>
+
+    <meta name="robots" content="noindex,nofollow">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+
+    <div class="background-glow"></div>
+
+    <main class="login-page">
+
+        <section class="login-card">
+
+            <div class="brand">
+
+                <div class="logo">
+                    🌿
+                </div>
+
+                <h1>Vanprasth CRM</h1>
+
+                <p>
+                    Secure administrator access
+                </p>
+
+            </div>
+
+            <form id="loginForm" novalidate>
+
+                <div class="input-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input id="email" name="email" type="email" placeholder="admin@vanprasth.com" autocomplete="email"
+                        required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input id="password" name="password" type="password" placeholder="••••••••••••"
+                        autocomplete="current-password" required>
+
+                </div>
+
+                <div class="login-options">
+
+                    <label class="remember">
+
+                        <input id="rememberMe" type="checkbox">
+
+                        <span>
+                            Remember me
+                        </span>
+
+                    </label>
+
+                </div>
+
+                <button id="loginButton" class="login-button" type="submit">
+
+                    Sign In
+
+                </button>
+
+                <p id="loginMessage" class="login-message" aria-live="polite">
+                </p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="js/auth.js"></script>
+
+</body>
+
+</html>

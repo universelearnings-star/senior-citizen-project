@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Visits | Vanprasth CRM</title>
+<link rel="stylesheet" href="css/admin.css">
+<style>
+/* Small additions scoped to this page only — reuses admin.css tokens,
+   does not modify admin.css or the shared design system. */
+.btn-sm{
+    border:none;
+    background:var(--panel2);
+    color:var(--text);
+    padding:8px 14px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:.82rem;
+    transition:var(--transition);
+}
+.btn-sm:hover{
+    background:var(--accent);
+    color:#fff;
+    transform:translateY(-1px);
+}
+.btn-danger{
+    background:rgba(255,99,99,.12);
+    color:#ff8080;
+}
+.btn-danger:hover{
+    background:#ff6363;
+    color:#fff;
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="sidebar">
+<div class="brand">🌿 Vanprasth CRM</div>
+<nav>
+<a href="index.html">Dashboard</a>
+<a href="registrations.html">Registrations</a>
+<a href="donations.html">Donations</a>
+<a href="visits.html" class="active">Visits</a>
+<a href="analytics.html">Analytics</a>
+<a href="settings.html">Settings</a>
+</nav>
+</aside>
+
+<main class="content">
+
+<header class="topbar">
+<h1>Visit Management</h1>
+<button id="openFormBtn">+ Schedule Visit</button>
+</header>
+
+<section class="cards">
+<div class="card"><h3>Today's Visits</h3><h2 id="todayCount">0</h2></div>
+<div class="card"><h3>Scheduled</h3><h2 id="scheduledCount">0</h2></div>
+<div class="card"><h3>Completed</h3><h2 id="completedCount">0</h2></div>
+<div class="card"><h3>Cancelled</h3><h2 id="cancelledCount">0</h2></div>
+</section>
+
+<section class="panel">
+<div class="actions">
+<input id="searchVisit" type="text" placeholder="Search resident, volunteer or phone..." style="flex:1;padding:14px;">
+<select id="statusFilter">
+<option value="">All Status</option>
+<option>Scheduled</option>
+<option>Completed</option>
+<option>Cancelled</option>
+</select>
+<input id="dateFilter" type="date">
+<button id="refreshBtn">Refresh</button>
+</div>
+</section>
+
+<section class="panel" id="visitFormPanel" style="display:none;">
+<h2 id="formTitle">Schedule Visit</h2>
+
+<div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;">
+<div>
+<label>Resident</label>
+<select id="resident_id">
+<option value="">Select resident...</option>
+</select>
+</div>
+<div><label>Visit Date</label><input id="visit_date" type="date"></div>
+<div><label>Visit Time</label><input id="visit_time" type="time"></div>
+<div><label>Volunteer</label><input id="volunteer" placeholder="Volunteer name"></div>
+<div><label>Status</label>
+<select id="status">
+<option>Scheduled</option>
+<option>Completed</option>
+<option>Cancelled</option>
+</select>
+</div>
+<div style="grid-column:1/-1">
+<label>Notes</label>
+<textarea id="notes" rows="4"></textarea>
+</div>
+</div>
+
+<div style="margin-top:20px;display:flex;gap:12px;">
+<button id="saveVisitBtn">Save Visit</button>
+<button id="cancelVisitBtn">Cancel</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>Upcoming Visits</h2>
+<table>
+<thead>
+<tr>
+<th>Resident</th>
+<th>Phone</th>
+<th>Visit Date</th>
+<th>Visit Time</th>
+<th>Volunteer</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="visitTable">
+<tr><td colspan="7" style="text-align:center;padding:40px;">Loading visits...</td></tr>
+</tbody>
+</table>
+</section>
+
+</main>
+</div>
+<script type="module" src="js/visits.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donations | Vanprasth CRM</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+<div class="brand">🌿 Vanprasth CRM</div>
+
+<nav>
+<a href="index.html">Dashboard</a>
+<a href="registrations.html">Registrations</a>
+<a href="donations.html" class="active">Donations</a>
+<a href="analytics.html">Analytics</a>
+<a href="settings.html">Settings</a>
+</nav>
+
+<div class="logout">
+<a href="login.html">Logout</a>
+</div>
+</aside>
+
+<main class="content">
+
+<header class="topbar">
+<h1>Donations</h1>
+
+<div class="profile">
+<div class="avatar">A</div>
+<div>
+<strong>Administrator</strong><br>
+<small>Vanprasth CRM</small>
+</div>
+</div>
+
+</header>
+
+<section class="panel">
+
+<h2>Donation Management</h2>
+
+<div class="actions">
+
+<input
+type="text"
+id="searchDonation"
+placeholder="Search donor name, email or phone..."
+style="flex:1;padding:14px;border-radius:12px;border:1px solid #2f4252;background:#16222d;color:white;">
+
+<select id="paymentFilter" style="padding:14px;border-radius:12px;">
+<option value="">All Methods</option>
+<option>UPI</option>
+<option>Bank Transfer</option>
+<option>Cheque</option>
+<option>Cash</option>
+</select>
+
+<button id="exportDonationsCSV">Export CSV</button>
+
+</div>
+
+</section>
+
+<section class="panel">
+
+<table>
+
+<thead>
+<tr>
+<th>Donor</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Amount</th>
+<th>Method</th>
+<th>Date</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="donationTable">
+<tr>
+<td colspan="7" style="text-align:center;padding:40px;">
+Loading donations from Supabase...
+</td>
+</tr>
+</tbody>
+
+</table>
+
+</section>
+
+<section class="panel">
+<h2>Summary</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Total Donations</h3>
+<h2 id="donationTotal">₹0</h2>
+</div>
+
+<div class="card">
+<h3>Total Donors</h3>
+<h2 id="donorCount">0</h2>
+</div>
+
+<div class="card">
+<h3>Average Donation</h3>
+<h2 id="averageDonation">₹0</h2>
+</div>
+
+</div>
+
+</section>
+
+<script type="module" src="js/donations.js"></script>
+
+</main>
+
+</div>
+
+</body>
+</html>

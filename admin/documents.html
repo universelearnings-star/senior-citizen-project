@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documents · Vanprasth CRM</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">Vanprasth CRM</div>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="registrations.html">Registrations</a>
+      <a href="residents.html">Residents</a>
+      <a href="documents.html" class="active">Documents</a>
+      <a href="donations.html">Donations</a>
+      <a href="visits.html">Visits</a>
+      <a href="analytics.html">Analytics</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+    <div class="logout" style="margin-top:auto;">
+      <a href="#" id="logoutBtn">Logout</a>
+    </div>
+  </aside>
+
+  <!-- Content -->
+  <main class="content">
+
+    <div class="topbar">
+      <h1>Documents</h1>
+      <div class="profile">
+        <button class="btn-upload" id="openUploadBtn">+ Upload Document</button>
+      </div>
+    </div>
+
+    <!-- Summary cards -->
+    <div class="cards">
+      <div class="card">
+        <h3>Total Documents</h3>
+        <h2 id="statTotal">0</h2>
+        <p>Across all residents</p>
+      </div>
+      <div class="card">
+        <h3>Aadhaar</h3>
+        <h2 id="statAadhaar">0</h2>
+        <p>ID proofs on file</p>
+      </div>
+      <div class="card">
+        <h3>Medical Reports</h3>
+        <h2 id="statMedical">0</h2>
+        <p>Health records on file</p>
+      </div>
+      <div class="card">
+        <h3>Photos</h3>
+        <h2 id="statPhotos">0</h2>
+        <p>Resident photos on file</p>
+      </div>
+    </div>
+
+    <!-- Category tabs -->
+    <div class="doc-tabs" id="categoryTabs">
+      <button class="active" data-category="all">All</button>
+      <button data-category="aadhaar">Aadhaar</button>
+      <button data-category="medical">Medical Reports</button>
+      <button data-category="photo">Photos</button>
+      <button data-category="pdf">PDF</button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-row">
+      <input type="text" id="searchInput" placeholder="Search by resident name or file name...">
+      <select id="residentFilter">
+        <option value="">All Residents</option>
+      </select>
+      <button id="clearFiltersBtn">Clear</button>
+    </div>
+
+    <!-- Table -->
+    <div class="panel">
+      <h2>All Documents</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>Resident</th>
+              <th>Category</th>
+              <th>Uploaded</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="docsTableBody">
+            <!-- rows injected by documents.js -->
+          </tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="empty-state" style="display:none;">
+        No documents found. Try adjusting your filters or upload a new document.
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <button id="prevPageBtn">Prev</button>
+      <span id="pageInfo">Page 1</span>
+      <button id="nextPageBtn">Next</button>
+    </div>
+
+  </main>
+</div>
+
+<!-- Upload Modal -->
+<div class="modal-overlay hidden" id="uploadModal">
+  <div class="modal">
+    <h2>Upload Document</h2>
+
+    <div class="field-group">
+      <label for="uploadResident">Resident</label>
+      <select id="uploadResident"></select>
+    </div>
+
+    <div class="field-group">
+      <label for="uploadCategory">Category</label>
+      <select id="uploadCategory">
+        <option value="aadhaar">Aadhaar</option>
+        <option value="medical">Medical Reports</option>
+        <option value="photo">Photos</option>
+        <option value="pdf">PDF</option>
+      </select>
+    </div>
+
+    <div class="field-group">
+      <label>File</label>
+      <div class="dropzone" id="dropzone">
+        <span id="dropzoneLabel">Click to choose a file or drag it here</span>
+        <input type="file" id="fileInput" accept="application/pdf,image/jpeg,image/png,image/webp">
+      </div>
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-bar-fill" id="progressBarFill"></div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-secondary" id="cancelUploadBtn">Cancel</button>
+      <button class="btn-upload" id="confirmUploadBtn">Upload</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/documents.js"></script>
+</body>
+</html>

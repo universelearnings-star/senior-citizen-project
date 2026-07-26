@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analytics | Vanprasth CRM</title>
+<link rel="stylesheet" href="css/admin.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="brand">🌿 Vanprasth CRM</div>
+<nav>
+<a href="index.html">Dashboard</a>
+<a href="registrations.html">Registrations</a>
+<a href="donations.html">Donations</a>
+<a href="visits.html">Visits</a>
+<a href="analytics.html" class="active">Analytics</a>
+</nav>
+</aside>
+<main class="content">
+<header class="topbar"><h1>Analytics Dashboard</h1></header>
+
+<!-- Summary cards -->
+<section class="cards">
+<div class="card"><h3>Total Registrations</h3><h2 id="totalRegistrations">0</h2></div>
+<div class="card"><h3>Total Donations</h3><h2 id="totalDonations">₹0</h2></div>
+<div class="card"><h3>Total Visits</h3><h2 id="totalVisits">0</h2></div>
+<div class="card"><h3>Total Residents</h3><h2 id="totalResidents">0</h2></div>
+<div class="card"><h3>Occupancy Rate</h3><h2 id="occupancyRate">0%</h2><p id="occupancySub">0 / 0 beds</p></div>
+<div class="card"><h3>Total Volunteers</h3><h2 id="totalVolunteers">0</h2></div>
+</section>
+
+<!-- Registrations & Donations -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:25px;">
+<section class="panel">
+<h2>Monthly Registrations</h2>
+<canvas id="registrationChart" height="110"></canvas>
+</section>
+
+<section class="panel">
+<h2>Monthly Donations</h2>
+<canvas id="donationChart" height="110"></canvas>
+</section>
+</div>
+
+<!-- Visits -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:25px;">
+<section class="panel">
+<h2>Visits By Status</h2>
+<canvas id="visitChart" height="110"></canvas>
+</section>
+
+<section class="panel">
+<h2>Visit Trend</h2>
+<canvas id="visitTrendChart" height="110"></canvas>
+</section>
+</div>
+
+<!-- Residents -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:25px;">
+<section class="panel">
+<h2>Resident Growth</h2>
+<canvas id="residentGrowthChart" height="110"></canvas>
+</section>
+
+<section class="panel">
+<h2>Occupancy</h2>
+<canvas id="occupancyChart" height="110"></canvas>
+</section>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:25px;">
+<section class="panel">
+<h2>Age Distribution</h2>
+<canvas id="ageChart" height="110"></canvas>
+</section>
+
+<section class="panel">
+<h2>Gender Distribution</h2>
+<canvas id="genderChart" height="110"></canvas>
+</section>
+</div>
+
+<!-- Volunteers -->
+<section class="panel">
+<h2>Volunteer Statistics</h2>
+<canvas id="volunteerChart" height="100"></canvas>
+</section>
+
+</main>
+</div>
+<script type="module" src="js/analytics.js"></script>
+</body>
+</html>

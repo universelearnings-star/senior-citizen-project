@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Volunteers | Vanprasth CRM</title>
+<link rel="stylesheet" href="css/admin.css">
+<style>
+/* Small additions scoped to this page only — reuses admin.css tokens,
+   does not modify admin.css or the shared design system. */
+.btn-sm{
+    border:none;
+    background:var(--panel2);
+    color:var(--text);
+    padding:8px 14px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:.82rem;
+    transition:var(--transition);
+}
+.btn-sm:hover{
+    background:var(--accent);
+    color:#fff;
+    transform:translateY(-1px);
+}
+.btn-danger{
+    background:rgba(255,99,99,.12);
+    color:#ff8080;
+}
+.btn-danger:hover{
+    background:#ff6363;
+    color:#fff;
+}
+.avail-badge{
+    background:rgba(255,255,255,.06);
+    color:var(--muted);
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:.78rem;
+    display:inline-block;
+}
+.rate-bar-wrap{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+.rate-bar{
+    width:70px;
+    height:6px;
+    background:rgba(255,255,255,.08);
+    border-radius:6px;
+    overflow:hidden;
+}
+.rate-bar-fill{
+    height:100%;
+    background:var(--accent2);
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="sidebar">
+<div class="brand">🌿 Vanprasth CRM</div>
+<nav>
+<a href="index.html">Dashboard</a>
+<a href="registrations.html">Registrations</a>
+<a href="donations.html">Donations</a>
+<a href="visits.html">Visits</a>
+<a href="volunteers.html" class="active">Volunteers</a>
+<a href="analytics.html">Analytics</a>
+<a href="settings.html">Settings</a>
+</nav>
+</aside>
+
+<main class="content">
+
+<header class="topbar">
+<h1>Volunteer Management</h1>
+<button id="openFormBtn">+ Add Volunteer</button>
+</header>
+
+<section class="cards">
+<div class="card"><h3>Total Volunteers</h3><h2 id="totalCount">0</h2></div>
+<div class="card"><h3>Active Volunteers</h3><h2 id="activeCount">0</h2></div>
+<div class="card"><h3>Assigned Visits</h3><h2 id="assignedCount">0</h2></div>
+<div class="card"><h3>Avg. Completion Rate</h3><h2 id="avgRate">0%</h2></div>
+</section>
+
+<section class="panel">
+<div class="filters-row">
+<input id="searchVolunteer" type="text" placeholder="Search name, phone or email...">
+<select id="availabilityFilter">
+<option value="">All Availability</option>
+<option>Weekdays</option>
+<option>Weekends</option>
+<option>Evenings</option>
+<option>Flexible</option>
+</select>
+<select id="statusFilter">
+<option value="">All Status</option>
+<option>Active</option>
+<option>Inactive</option>
+</select>
+<button id="refreshBtn">Refresh</button>
+</div>
+</section>
+
+<section class="panel" id="volunteerFormPanel" style="display:none;">
+<h2 id="formTitle">Add Volunteer</h2>
+
+<div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;">
+<div><label>Name</label><input id="name" placeholder="Full name"></div>
+<div><label>Phone</label><input id="phone" placeholder="Phone number"></div>
+<div><label>Email</label><input id="email" type="email" placeholder="Email address"></div>
+<div><label>Availability</label>
+<select id="availability">
+<option>Weekdays</option>
+<option>Weekends</option>
+<option>Evenings</option>
+<option>Flexible</option>
+</select>
+</div>
+<div><label>Status</label>
+<select id="status">
+<option>Active</option>
+<option>Inactive</option>
+</select>
+</div>
+<div style="grid-column:1/-1">
+<label>Address</label>
+<input id="address" placeholder="Address">
+</div>
+<div style="grid-column:1/-1">
+<label>Notes</label>
+<textarea id="notes" rows="4"></textarea>
+</div>
+</div>
+
+<div style="margin-top:20px;display:flex;gap:12px;">
+<button id="saveVolunteerBtn">Save Volunteer</button>
+<button id="cancelVolunteerBtn">Cancel</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>Volunteers</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Phone</th>
+<th>Email</th>
+<th>Availability</th>
+<th>Assigned</th>
+<th>Completed</th>
+<th>Completion Rate</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="volunteerTable">
+<tr><td colspan="9" style="text-align:center;padding:40px;">Loading volunteers...</td></tr>
+</tbody>
+</table>
+</div>
+<div class="pagination">
+<button id="prevPageBtn">Prev</button>
+<span id="pageInfo">Page 1</span>
+<button id="nextPageBtn">Next</button>
+</div>
+</section>
+
+</main>
+</div>
+<script type="module" src="js/volunteers.js"></script>
+</body>
+</html>

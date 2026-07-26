@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registrations | Vanprasth CRM</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+<div class="brand">🌿 Vanprasth CRM</div>
+
+<nav>
+<a href="index.html">Dashboard</a>
+<a href="registrations.html" class="active">Registrations</a>
+<a href="donations.html">Donations</a>
+<a href="visits.html">Visits</a>
+<a href="analytics.html">Analytics</a>
+<a href="settings.html">Settings</a>
+</nav>
+</aside>
+
+<main class="content">
+
+<header class="topbar">
+<h1>Registration Management</h1>
+</header>
+
+<section class="panel">
+<div class="actions">
+
+<input id="searchRegistration"
+type="text"
+placeholder="Search by name, email or phone..."
+style="flex:1;padding:14px;">
+
+<select id="statusFilter">
+<option value="">All Status</option>
+<option>New</option>
+<option>Contacted</option>
+<option>Visit Scheduled</option>
+<option>Completed</option>
+</select>
+
+<button id="exportCSV">Export CSV</button>
+
+</div>
+</section>
+
+<section class="panel">
+
+<table>
+
+<thead>
+<tr>
+<th>Name</th>
+<th>Phone</th>
+<th>Status</th>
+<th>View</th>
+<th>Edit</th>
+<th>Schedule</th>
+<th>Delete</th>
+</tr>
+</thead>
+
+<tbody id="registrationTable">
+<tr>
+<td colspan="7" style="text-align:center;padding:40px;">
+Loading registrations...
+</td>
+</tr>
+</tbody>
+
+</table>
+
+</section>
+
+</main>
+
+</div>
+
+<script type="module" src="js/registrations.js"></script>
+
+</body>
+</html>

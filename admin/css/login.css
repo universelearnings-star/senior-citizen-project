@@ -1,0 +1,372 @@
+/* ===========================================================
+   VANPRASTH ADMIN CRM
+   Login Page
+=========================================================== */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+
+    --bg: #0b1014;
+    --surface: #131b22;
+    --surface-2: #19232d;
+
+    --primary: #5e9b73;
+    --primary-hover: #71b286;
+
+    --text: #f7f8fa;
+    --text-light: #9ca8b4;
+
+    --border: rgba(255, 255, 255, .08);
+
+    --danger: #ff5f5f;
+
+    --shadow:
+        0 25px 80px rgba(0, 0, 0, .45);
+
+    --radius: 22px;
+
+    --transition: .25s ease;
+
+    font-family:
+        Inter,
+        system-ui,
+        sans-serif;
+
+}
+
+body {
+
+    background: var(--bg);
+
+    color: var(--text);
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    overflow: hidden;
+
+}
+
+/* ==========================
+Background Glow
+========================== */
+
+.background-glow {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(circle at 30% 20%,
+            rgba(94, 155, 115, .25),
+            transparent 45%),
+
+        radial-gradient(circle at 80% 75%,
+            rgba(255, 210, 120, .08),
+            transparent 40%);
+
+    filter: blur(70px);
+
+}
+
+/* ==========================
+Layout
+========================== */
+
+.login-page {
+
+    width: 100%;
+
+    padding: 40px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+}
+
+/* ==========================
+Card
+========================== */
+
+.login-card {
+
+    width: 100%;
+
+    max-width: 460px;
+
+    background: rgba(19, 27, 34, .82);
+
+    backdrop-filter: blur(18px);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    padding: 48px;
+
+    box-shadow: var(--shadow);
+
+}
+
+/* ==========================
+Brand
+========================== */
+
+.brand {
+
+    text-align: center;
+
+    margin-bottom: 40px;
+
+}
+
+.logo {
+
+    width: 70px;
+
+    height: 70px;
+
+    margin: auto;
+
+    border-radius: 50%;
+
+    display: grid;
+
+    place-items: center;
+
+    font-size: 30px;
+
+    background: rgba(94, 155, 115, .15);
+
+    border: 1px solid rgba(94, 155, 115, .35);
+
+    margin-bottom: 22px;
+
+}
+
+.brand h1 {
+
+    font-size: 34px;
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+
+}
+
+.brand p {
+
+    color: var(--text-light);
+
+    font-size: 15px;
+
+}
+
+/* ==========================
+Inputs
+========================== */
+
+.input-group {
+
+    margin-bottom: 22px;
+
+}
+
+.input-group label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 14px;
+
+    color: var(--text-light);
+
+}
+
+.input-group input {
+
+    width: 100%;
+
+    padding: 15px 18px;
+
+    border-radius: 14px;
+
+    border: 1px solid var(--border);
+
+    background: var(--surface);
+
+    color: var(--text);
+
+    font-size: 15px;
+
+    transition: var(--transition);
+
+}
+
+.input-group input::placeholder {
+
+    color: #708090;
+
+}
+
+.input-group input:focus {
+
+    outline: none;
+
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 4px rgba(94, 155, 115, .18);
+
+}
+
+/* ==========================
+Remember
+========================== */
+
+.login-options {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 30px;
+
+}
+
+.remember {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    cursor: pointer;
+
+    color: var(--text-light);
+
+    font-size: 14px;
+
+}
+
+.remember input {
+
+    accent-color: var(--primary);
+
+}
+
+/* ==========================
+Button
+========================== */
+
+.login-button {
+
+    width: 100%;
+
+    border: none;
+
+    cursor: pointer;
+
+    border-radius: 14px;
+
+    padding: 16px;
+
+    background: var(--primary);
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    transition: var(--transition);
+
+}
+
+.login-button:hover {
+
+    background: var(--primary-hover);
+
+    transform: translateY(-2px);
+
+}
+
+.login-button:active {
+
+    transform: translateY(0);
+
+}
+
+.login-button:disabled {
+
+    opacity: .65;
+
+    cursor: not-allowed;
+
+}
+
+/* ==========================
+Message
+========================== */
+
+.login-message {
+
+    margin-top: 20px;
+
+    min-height: 22px;
+
+    text-align: center;
+
+    font-size: 14px;
+
+    color: var(--danger);
+
+}
+
+/* ==========================
+Responsive
+========================== */
+
+@media (max-width:600px) {
+
+    .login-page {
+
+        padding: 24px;
+
+    }
+
+    .login-card {
+
+        padding: 32px 24px;
+
+    }
+
+    .brand h1 {
+
+        font-size: 28px;
+
+    }
+
+}

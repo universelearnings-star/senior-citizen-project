@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reports · Vanprasth CRM</title>
+<link rel="stylesheet" href="css/admin.css">
+<style>
+/* ==========================================================
+   REPORTS MODULE (extends existing design system)
+========================================================== */
+
+.report-type-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+    margin-bottom:22px;
+}
+
+.report-type-btn{
+    background:var(--panel2);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:20px 18px;
+    border-radius:var(--radius);
+    cursor:pointer;
+    text-align:left;
+    transition:var(--transition);
+    font-size:1rem;
+    font-weight:600;
+}
+
+.report-type-btn .rt-desc{
+    display:block;
+    margin-top:6px;
+    color:var(--muted);
+    font-size:.8rem;
+    font-weight:400;
+}
+
+.report-type-btn:hover{
+    border-color:var(--accent);
+}
+
+.report-type-btn.active{
+    background:var(--accent);
+    color:white;
+}
+
+.report-type-btn.active .rt-desc{
+    color:rgba(255,255,255,.85);
+}
+
+.filters-row label{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    font-size:.8rem;
+    color:var(--muted);
+}
+
+.filters-row .field-group{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.report-results-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.export-toolbar button{
+    background:var(--panel2);
+    color:var(--text);
+}
+
+.export-toolbar button:hover{
+    background:var(--accent);
+    color:white;
+}
+
+.report-summary-line{
+    color:var(--muted);
+    font-size:.9rem;
+    margin-bottom:15px;
+}
+
+.report-summary-line strong{
+    color:var(--accent2);
+}
+
+.empty-state{
+    text-align:center;
+    padding:50px 20px;
+    color:var(--muted);
+}
+
+#printHeader{
+    display:none;
+}
+
+/* Print styles: show only the report title + table */
+@media print{
+    .sidebar,
+    .topbar,
+    .cards,
+    .panel.report-generator,
+    .report-results-header .export-toolbar,
+    .pagination{
+        display:none !important;
+    }
+
+    body, .app{
+        background:white;
+        color:black;
+        display:block;
+    }
+
+    .content{
+        padding:0;
+    }
+
+    .panel.report-results{
+        box-shadow:none;
+        border:none;
+        background:white;
+        color:black;
+        padding:0;
+    }
+
+    #printHeader{
+        display:block;
+        margin-bottom:20px;
+    }
+
+    #printHeader h1{
+        font-size:1.4rem;
+        margin-bottom:4px;
+    }
+
+    #printHeader p{
+        color:#444;
+        font-size:.85rem;
+    }
+
+    table{
+        color:black;
+    }
+
+    th, td{
+        border-bottom:1px solid #ccc;
+        color:black;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">Vanprasth CRM</div>
+        <nav>
+      <a href="index.html">Dashboard</a>
+            <a href="registrations.html">Registrations</a>
+            <a href="donations.html">Donations</a>
+            <a href="visits.html">Visits</a>
+            <a href="reports.html" class="active">Reports</a>
+            <a href="analytics.html">Analytics</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+        <div class="logout" style="margin-top:auto;">
+            <a href="#" id="logoutLink">Logout</a>
+        </div>
+    </aside>
+
+    <main class="content">
+
+        <div class="topbar">
+            <h1>Reports</h1>
+            <div class="profile">
+                <div class="avatar">A</div>
+            </div>
+        </div>
+
+        <!-- Summary cards -->
+        <div class="cards">
+            <div class="card">
+                <h3>Total Residents</h3>
+                <h2 id="statResidents">—</h2>
+                <p>Registered residents on file</p>
+            </div>
+            <div class="card">
+                <h3>Total Donations</h3>
+                <h2 id="statDonations">—</h2>
+                <p>Lifetime donations collected</p>
+            </div>
+            <div class="card">
+                <h3>Total Visits</h3>
+                <h2 id="statVisits">—</h2>
+                <p>Visits logged to date</p>
+            </div>
+            <div class="card">
+                <h3>Last Report</h3>
+                <h2 id="statLastReport">—</h2>
+                <p>Most recently generated</p>
+            </div>
+        </div>
+
+        <!-- Report generator -->
+        <div class="panel report-generator">
+            <h2>Generate Report</h2>
+
+            <div class="report-type-grid" id="reportTypeGrid">
+                <button class="report-type-btn active" data-type="registrations">
+                    Registration Report
+                    <span class="rt-desc">New resident registrations over a period</span>
+                </button>
+                <button class="report-type-btn" data-type="donations">
+                    Donation Report
+                    <span class="rt-desc">Donations received, by donor and method</span>
+                </button>
+                <button class="report-type-btn" data-type="visits">
+                    Visit Report
+                    <span class="rt-desc">Scheduled, completed &amp; cancelled visits</span>
+                </button>
+                <button class="report-type-btn" data-type="residents">
+                    Resident Report
+                    <span class="rt-desc">Full resident &amp; care profile listing</span>
+                </button>
+            </div>
+
+            <div class="filters-row">
+                <div class="field-group">
+                    <label for="dateFrom">From</label>
+                    <input type="date" id="dateFrom">
+                </div>
+                <div class="field-group">
+                    <label for="dateTo">To</label>
+                    <input type="date" id="dateTo">
+                </div>
+                <button id="generateBtn" style="align-self:flex-end;background:var(--accent);color:white;border:none;padding:12px 22px;border-radius:12px;cursor:pointer;">Generate Report</button>
+                <button id="resetFiltersBtn" style="align-self:flex-end;">Reset Filters</button>
+            </div>
+        </div>
+
+        <!-- Report results -->
+        <div class="panel report-results" id="resultsPanel" style="display:none;">
+
+            <div id="printHeader">
+                <h1>Vanprasth CRM</h1>
+                <p id="printSubtitle"></p>
+            </div>
+
+            <div class="report-results-header">
+                <h2 id="reportTitle">Report</h2>
+                <div class="actions export-toolbar">
+                    <button id="exportCSVBtn">Export CSV</button>
+                    <button id="exportExcelBtn">Export Excel</button>
+                    <button id="exportPDFBtn">Export PDF</button>
+                    <button id="printBtn">Print</button>
+                </div>
+            </div>
+
+            <p class="report-summary-line" id="reportSummaryLine"></p>
+
+            <div class="table-wrap">
+                <table id="reportTable">
+                    <thead id="reportThead"></thead>
+                    <tbody id="reportTbody"></tbody>
+                </table>
+            </div>
+
+            <div class="pagination" id="reportPagination"></div>
+        </div>
+
+    </main>
+</div>
+
+<script type="module" src="js/reports.js"></script>
+</body>
+</html>

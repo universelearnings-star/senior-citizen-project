@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Resident | Vanprasth CRM</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+<div class="brand">🌿 Vanprasth CRM</div>
+<nav>
+<a href="index.html">Dashboard</a>
+<a href="registrations.html">Registrations</a>
+<a href="residents.html" class="active">Residents</a>
+<a href="donations.html">Donations</a>
+<a href="visits.html">Visits</a>
+<a href="analytics.html">Analytics</a>
+<a href="settings.html">Settings</a>
+</nav>
+</aside>
+
+<main class="content">
+
+<header class="topbar">
+<h1 id="formTitle">Edit Resident</h1>
+<a href="residents.html">← Back</a>
+</header>
+
+<section class="panel">
+
+<form id="editForm">
+
+<label>Photo</label>
+<div class="photo-upload-row">
+<img id="photoPreview" class="profile-photo" src="" alt="">
+<input id="photo_file" type="file" accept="image/*">
+</div>
+
+<label>Full Name</label>
+<input id="full_name" required>
+
+<label>Phone</label>
+<input id="phone" required>
+
+<label>Blood Group</label>
+<select id="blood_group">
+<option value="">Select</option>
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>AB+</option>
+<option>AB-</option>
+<option>O+</option>
+<option>O-</option>
+</select>
+
+<label>Room</label>
+<input id="room">
+
+<label>Admission Date</label>
+<input id="admission_date" type="date">
+
+<label>Emergency Contact</label>
+<input id="emergency_contact">
+
+<label>Medical History</label>
+<textarea id="medical_history" rows="4"></textarea>
+
+<label>Status</label>
+<select id="status">
+<option>Active</option>
+<option>Discharged</option>
+<option>Deceased</option>
+</select>
+
+<div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+<button type="submit">💾 Save Changes</button>
+<button type="button" id="cancelBtn">Cancel</button>
+</div>
+
+</form>
+
+</section>
+
+</main>
+
+</div>
+
+<script type="module" src="js/resident-edit.js"></script>
+
+</body>
+</html>

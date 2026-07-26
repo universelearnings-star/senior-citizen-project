@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registration Details | Vanprasth CRM</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="brand">🌿 Vanprasth CRM</div>
+<nav>
+<a href="index.html">Dashboard</a>
+<a href="registrations.html" class="active">Registrations</a>
+<a href="donations.html">Donations</a>
+</nav>
+</aside>
+
+<main class="content">
+<header class="topbar">
+<h1>Registration Details</h1>
+<a href="registrations.html">← Back</a>
+</header>
+
+<section class="panel">
+<div class="cards">
+<div class="card"><h3>Full Name</h3><p id="full_name">Loading...</p></div>
+<div class="card"><h3>Email</h3><p id="email">-</p></div>
+<div class="card"><h3>Phone</h3><p id="phone">-</p></div>
+<div class="card"><h3>Age</h3><p id="age">-</p></div>
+<div class="card"><h3>Gender</h3><p id="gender">-</p></div>
+<div class="card"><h3>Status</h3><p id="status">New</p></div>
+<div class="card"><h3>Address</h3><p id="address">-</p></div>
+<div class="card"><h3>Emergency Contact</h3><p id="emergency_contact">-</p></div>
+<div class="card"><h3>Health Notes</h3><p id="health_notes">-</p></div>
+<div class="card"><h3>Registered On</h3><p id="created_at">-</p></div>
+</div>
+
+<div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
+<button id="editBtn">Edit Registration</button>
+<button id="scheduleBtn">Schedule Visit</button>
+<button id="deleteBtn">Delete Registration</button>
+</div>
+</section>
+</main>
+</div>
+<script type="module" src="js/registration-view.js"></script>
+</body>
+</html>

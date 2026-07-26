@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width,initial-scale=1.0'>
+    <title>Vanprasth CRM Dashboard</title>
+    <link rel='stylesheet' href='css/admin.css'>
+</head>
+
+<body>
+    <div class='app'>
+        <aside class='sidebar'>
+            <div class='brand'>🌿 Vanprasth CRM</div>
+            <nav>
+                <a href='#' class='active'>Dashboard</a>
+                <a href='registrations.html'>Registrations</a>
+                <a href='donations.html'>Donations</a>
+                <a href='analytics.html'>Analytics</a>
+                <a href='settings.html'>Settings</a>
+            </nav>
+            <a href='login.html' id='logoutBtn'>Logout</a>
+        </aside>
+        <main class='content'>
+            <header>
+                <h1>Dashboard</h1>
+            </header>
+            <section class='cards'>
+                <div class='card'>
+                    <h3>Total Registrations</h3>
+                    <h2 id='totalRegistrations'>0</h2>
+                </div>
+                <div class='card'>
+                    <h3>Today's Registrations</h3>
+                    <h2 id='todayRegistrations'>0</h2>
+                </div>
+                <div class='card'>
+                    <h3>Total Donations</h3>
+                    <h2 id='totalDonations'>₹0</h2>
+                </div>
+                <div class='card'>
+                    <h3>Upcoming Visits</h3>
+                    <h2 id='upcomingVisits'>0</h2>
+                </div>
+            </section>
+            <section>
+                <h2>Recent Registrations</h2>
+                <table border='1' cellpadding='8'>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id='recentRegistrations'>
+                        <tr>
+                            <td colspan='5'>Will be connected to Supabase in the next step.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            <script type='module' src='js/dashboard.js'>
+
+            </script>
+        </main>
+    </div>
+</body>
+
+</html>

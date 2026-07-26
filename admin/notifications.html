@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notifications · Vanprasth CRM</title>
+<link rel="stylesheet" href="css/admin.css">
+<style>
+/* ==========================================================
+   NOTIFICATIONS MODULE (extends existing design system)
+========================================================== */
+
+.notif-topbar-actions{
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.bell-wrap{
+    position:relative;
+    display:grid;
+    place-items:center;
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:var(--panel2);
+}
+
+.bell-badge{
+    position:absolute;
+    top:-4px;
+    right:-4px;
+    background:var(--accent);
+    color:#fff;
+    font-size:.7rem;
+    font-weight:700;
+    min-width:20px;
+    height:20px;
+    padding:0 5px;
+    border-radius:10px;
+    display:grid;
+    place-items:center;
+    border:2px solid var(--bg);
+}
+
+.live-dot{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    color:var(--muted);
+    font-size:.85rem;
+}
+
+.live-dot span.dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--accent2);
+    box-shadow:0 0 0 0 rgba(125,220,155,.6);
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(125,220,155,.5);}
+    70%{box-shadow:0 0 0 8px rgba(125,220,155,0);}
+    100%{box-shadow:0 0 0 0 rgba(125,220,155,0);}
+}
+
+.notif-tabs{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.notif-tabs button{
+    border:none;
+    background:var(--panel2);
+    color:var(--muted);
+    padding:10px 18px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:.9rem;
+    transition:var(--transition);
+}
+
+.notif-tabs button:hover{
+    color:var(--text);
+}
+
+.notif-tabs button.active{
+    background:var(--accent);
+    color:#fff;
+}
+
+.notif-tabs .count-chip{
+    background:rgba(255,255,255,.12);
+    padding:2px 8px;
+    border-radius:10px;
+    margin-left:8px;
+    font-size:.75rem;
+}
+
+.notif-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.notif-item{
+    display:flex;
+    align-items:flex-start;
+    gap:16px;
+    background:var(--panel2);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:16px 18px;
+    transition:var(--transition);
+}
+
+.notif-item.unread{
+    border-left:3px solid var(--accent);
+}
+
+.notif-icon{
+    width:42px;
+    height:42px;
+    min-width:42px;
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    font-size:1.2rem;
+    color:#fff;
+}
+
+.notif-icon.type-registration{ background:#63b27b; }
+.notif-icon.type-donation{ background:#d9a441; }
+.notif-icon.type-visit-upcoming{ background:#4b93c9; }
+.notif-icon.type-visit-completed{ background:#7a7f8c; }
+
+.notif-body{
+    flex:1;
+}
+
+.notif-body h4{
+    font-size:.98rem;
+    margin-bottom:4px;
+}
+
+.notif-body p{
+    color:var(--muted);
+    font-size:.88rem;
+    margin-bottom:6px;
+}
+
+.notif-meta{
+    color:var(--muted);
+    font-size:.78rem;
+}
+
+.notif-actions{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.notif-actions button{
+    border:none;
+    background:var(--panel);
+    color:var(--text);
+    padding:8px 12px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:.82rem;
+    transition:var(--transition);
+    white-space:nowrap;
+}
+
+.notif-actions button:hover{
+    background:var(--accent);
+    color:#fff;
+}
+
+.notif-actions button.danger:hover{
+    background:#c95c5c;
+}
+
+.notif-empty{
+    text-align:center;
+    color:var(--muted);
+    padding:60px 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">Vanprasth CRM</div>
+        <nav>
+      <a href="index.html">Dashboard</a>
+            <a href="residents.html">Residents</a>
+            <a href="donations.html">Donations</a>
+            <a href="visits.html">Visits</a>
+            <a href="notifications.html" class="active">Notifications</a>
+        </nav>
+        <div class="logout" style="margin-top:auto;">
+            <a href="#" id="logoutBtn">Logout</a>
+        </div>
+    </aside>
+
+    <main class="content">
+
+        <div class="topbar">
+            <h1>Notification Center</h1>
+            <div class="notif-topbar-actions">
+                <span class="live-dot"><span class="dot"></span> Live</span>
+                <div class="bell-wrap">
+                    🔔
+                    <span class="bell-badge" id="bellBadge" style="display:none;">0</span>
+                </div>
+                <div class="profile">
+                    <div class="avatar">A</div>
+                </div>
+            </div>
+        </div>
+
+        <section class="panel">
+
+            <div class="notif-tabs">
+                <button class="active" data-filter="all">All</button>
+                <button data-filter="unread">Unread <span class="count-chip" id="unreadChip">0</span></button>
+                <button data-filter="registration">Registrations</button>
+                <button data-filter="donation">Donations</button>
+                <button data-filter="visit">Visits</button>
+                <button id="markAllReadBtn" style="margin-left:auto;">Mark all read</button>
+            </div>
+
+            <div class="notif-list" id="notifList">
+                <div class="notif-empty">Loading notifications…</div>
+            </div>
+
+            <div class="pagination">
+                <button id="prevPageBtn" disabled>Previous</button>
+                <span id="pageInfo">Page 1</span>
+                <button id="nextPageBtn" disabled>Next</button>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script type="module" src="js/notifications.js"></script>
+</body>
+</html>

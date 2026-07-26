@@ -16,8 +16,8 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="arrival.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/arrival.css">
 </head>
 
 <body>
@@ -676,7 +676,35 @@ C105 100 120 55 95 20" fill="none" stroke="#87956E" stroke-width="2" />
           a hand held a little longer. Your generosity helps us welcome more elders into a home
           built on dignity, community and peace.
         </p>
-        <a href="#contact" class="btn btn--primary donate__cta reveal">Donate Now</a>
+
+        <form class="contact__form donate__form reveal" id="donationForm">
+          <div class="form-row">
+            <label for="donorName">Full name</label>
+            <input type="text" id="donorName" name="donorName" required autocomplete="name">
+          </div>
+          <div class="form-row">
+            <label for="donorEmail">Email address</label>
+            <input type="email" id="donorEmail" name="donorEmail" required autocomplete="email">
+          </div>
+          <div class="form-row">
+            <label for="donorPhone">Phone number</label>
+            <input type="tel" id="donorPhone" name="donorPhone" autocomplete="tel">
+          </div>
+          <div class="form-row">
+            <label for="donationAmount">Donation amount (₹)</label>
+            <input type="number" id="donationAmount" name="donationAmount" min="1" step="1" required>
+          </div>
+          <div class="form-row">
+            <label for="donationMethod">Preferred donation method</label>
+            <input type="text" id="donationMethod" name="donationMethod" placeholder="e.g. UPI, Bank Transfer, Cheque">
+          </div>
+          <div class="form-row">
+            <label for="donationMessage">Message (optional)</label>
+            <textarea id="donationMessage" name="donationMessage" rows="4"></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">Donate Now</button>
+          <p class="form-note" id="donationFormNote" role="status" aria-live="polite"></p>
+        </form>
 
         <div class="donate__cards">
           <article class="donate-card reveal">
@@ -726,8 +754,12 @@ C105 100 120 55 95 20" fill="none" stroke="#87956E" stroke-width="2" />
     </div>
   </footer>
   <!-- Main Website -->
-  <script src="script.js"></script>
-  <script src="arrival.js"></script>
+  <script src="js/arrival.js"></script>
+  <script src="js/script.js"></script>
+  <script type="module" src="js/supabase.js"></script>
+  <script type="module" src="js/registration.js"></script>
+  <script type="module" src="js/donation.js"></script>
+  <script type="module" src="js/forms.js"></script>
 </body>
 
 </html>
