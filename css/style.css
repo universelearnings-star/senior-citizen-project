@@ -1951,6 +1951,63 @@ BOTANICAL BRANCH
     color: var(--ink-soft);
 }
 
+/* =========================================================
+   DONATION FORM — readability and accessible states
+   ========================================================= */
+.donate__form .form-row label {
+    color: var(--forest-deep);
+    font-weight: 500;
+}
+
+.donate__form .form-row input,
+.donate__form .form-row textarea,
+.donate__form .form-row select {
+    width: 100%;
+    color: var(--forest);
+    border-bottom-color: color-mix(in srgb, var(--olive) 62%, transparent);
+    caret-color: var(--forest);
+}
+
+.donate__form .form-row input::placeholder,
+.donate__form .form-row textarea::placeholder,
+.donate__form .form-row select:invalid {
+    color: var(--olive);
+    opacity: 1;
+}
+
+.donate__form .form-row input:focus,
+.donate__form .form-row textarea:focus,
+.donate__form .form-row select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 4px 0 -2px color-mix(in srgb, var(--gold) 44%, transparent);
+    outline: none;
+}
+
+.donate__form .form-row input:invalid:not(:placeholder-shown),
+.donate__form .form-row textarea:invalid:not(:placeholder-shown),
+.donate__form .form-row select:invalid:not(:placeholder-shown) {
+    border-color: var(--brown);
+}
+
+.donate__form input[type="checkbox"] {
+    accent-color: var(--gold);
+}
+
+.donate__form .btn--primary {
+    background: var(--gold);
+    color: var(--forest-deep);
+}
+
+.donate__form .btn--primary:hover,
+.donate__form .btn--primary:focus-visible {
+    background: var(--forest);
+    color: var(--sand);
+}
+
+.donate__form .form-note.is-error {
+    color: var(--brown);
+}
+
 @media (max-width: 900px) {
     .donate {
         padding: 110px 0 120px;
@@ -3534,6 +3591,52 @@ details p {
     .arrival-gates .gate-right {
         transform: rotateY(66deg) !important
     }
+}
+
+/* =========================================================
+   RUNTIME THEME — applied from Supabase and local storage
+   ========================================================= */
+:root {
+    --theme-color: #63b27b;
+    --theme-color-hover: #529468;
+    --theme-color-soft: #75bb89;
+    --theme-focus: #8ccfa1;
+}
+
+:focus-visible {
+    outline-color: var(--theme-focus) !important;
+}
+
+.btn--primary,
+.nav__cta,
+.button--primary,
+.button.primary {
+    background-color: var(--theme-color) !important;
+    border-color: var(--theme-color) !important;
+}
+
+.btn--primary:hover,
+.nav__cta:hover,
+.button--primary:hover,
+.button.primary:hover {
+    background-color: var(--theme-color-hover) !important;
+    border-color: var(--theme-color-hover) !important;
+}
+
+.btn--ghost:hover,
+.btn--donate:hover,
+.text-link:hover,
+.footer__links a:hover,
+.footer__social a:hover {
+    color: var(--theme-color) !important;
+    border-color: var(--theme-color) !important;
+}
+
+.why-card:hover,
+.wellness-card:hover,
+.donate-card:hover,
+.card:hover {
+    border-color: var(--theme-color) !important;
 }
 
 /*========================

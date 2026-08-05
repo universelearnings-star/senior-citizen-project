@@ -16,6 +16,32 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
     rel="stylesheet">
 
+  <script>
+    (function () {
+      const key = "vanprasthThemeColor";
+      const fallback = "#63b27b";
+      const valid = (value) => /^#[0-9a-f]{6}$/i.test(value || "");
+      const mix = (hex, target, weight) => {
+        const channels = [0, 2, 4].map((index) => {
+          const from = parseInt(hex.slice(index + 1, index + 3), 16);
+          const to = parseInt(target.slice(index + 1, index + 3), 16);
+          return Math.round(from + (to - from) * weight).toString(16).padStart(2, "0");
+        });
+        return `#${channels.join("")}`;
+      };
+      const apply = (color) => {
+        const theme = valid(color) ? color.toLowerCase() : fallback;
+        const root = document.documentElement.style;
+        root.setProperty("--theme-color", theme);
+        root.setProperty("--theme-color-hover", mix(theme, "#000000", .18));
+        root.setProperty("--theme-color-soft", mix(theme, "#ffffff", .12));
+        root.setProperty("--theme-focus", mix(theme, "#ffffff", .28));
+      };
+      try { apply(localStorage.getItem(key)); } catch (error) { apply(fallback); }
+      window.__applyVanprasthTheme = apply;
+    }());
+  </script>
+
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/arrival.css">
 </head>
@@ -751,12 +777,42 @@ C105 100 120 55 95 20" fill="none" stroke="#87956E" stroke-width="2" />
     </div>
     <div class="container footer__bottom">
       <p>© 2026 Vanprasth. All rights reserved.</p>
+      <p>
+        © <span data-year></span> Vanprasth.
+      </p>
     </div>
   </footer>
   <!-- Main Website -->
   <script src="js/arrival.js"></script>
   <script src="js/script.js"></script>
   <script type="module" src="js/supabase.js"></script>
+  <script type="module">
+    import { supabase } from "./js/supabase.js";
+
+    const themeKey = "vanprasthThemeColor";
+    const applyTheme = window.__applyVanprasthTheme;
+
+    async function loadTheme() {
+      try {
+        const { data, error } = await supabase
+          .from("settings")
+          .select("theme_color")
+          .eq("id", 1)
+          .maybeSingle();
+        if (error || !data?.theme_color) return;
+        localStorage.setItem(themeKey, data.theme_color);
+        applyTheme(data.theme_color);
+      } catch (error) {
+        // The locally stored theme remains available when the public settings query is unavailable.
+      }
+    }
+
+    window.addEventListener("storage", (event) => {
+      if (event.key === themeKey && event.newValue) applyTheme(event.newValue);
+    });
+
+    void loadTheme();
+  </script>
   <script type="module" src="js/registration.js"></script>
   <script type="module" src="js/donation.js"></script>
   <script type="module" src="js/forms.js"></script>

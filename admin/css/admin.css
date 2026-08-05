@@ -8,6 +8,9 @@
     --panel2:#223140;
     --accent:#63b27b;
     --accent2:#7ddc9b;
+    --accent-hover:#529468;
+    --accent-soft:#75bb89;
+    --focus-color:#8ccfa1;
     --text:#eef3f7;
     --muted:#97a8b8;
     --border:rgba(255,255,255,.08);
@@ -188,8 +191,16 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible{
-    outline:3px solid var(--accent2);
+    outline:3px solid var(--focus-color);
     outline-offset:3px;
+}
+
+button,
+a,
+input,
+select,
+textarea{
+    -webkit-tap-highlight-color:transparent;
 }
 
 /* Quick actions */
@@ -212,7 +223,7 @@ textarea:focus-visible{
 }
 
 .actions button:hover{
-    background:var(--accent2);
+    background:var(--accent-hover);
     transform:translateY(-2px);
 }
 
@@ -565,13 +576,42 @@ textarea:focus-visible{
 }
 
 .field-group input,
-.field-group select{
+.field-group select,
+.field-group textarea{
     background:var(--panel2);
     border:1px solid var(--border);
     color:var(--text);
     padding:12px 14px;
     border-radius:12px;
     font-size:.9rem;
+}
+
+.field-group textarea{
+    min-height:110px;
+    resize:vertical;
+}
+
+.field-group input:focus,
+.field-group select:focus,
+.field-group textarea:focus,
+.filters-row input:focus,
+.filters-row select:focus{
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.compact-sidebar{
+    --sidebar:230px;
+}
+
+.compact-sidebar .sidebar{
+    padding:20px 14px;
+    gap:20px;
+}
+
+.compact-sidebar .sidebar nav a,
+.compact-sidebar .logout a{
+    padding:10px 12px;
 }
 
 /* Dropzone */
@@ -643,3 +683,25 @@ textarea:focus-visible{
     color:var(--muted);
     padding:40px 20px;
 }
+
+/* Shared functional feedback: injected by JavaScript without changing page layouts. */
+.app-toast{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    z-index:1000;
+    max-width:min(420px,calc(100vw - 48px));
+    padding:13px 16px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:var(--panel2);
+    color:var(--text);
+    box-shadow:var(--shadow);
+    opacity:0;
+    pointer-events:none;
+    transform:translateY(12px);
+    transition:opacity var(--transition),transform var(--transition);
+}
+
+.app-toast.show{opacity:1;transform:translateY(0);}
+.app-toast.error{border-color:#c95c5c;}

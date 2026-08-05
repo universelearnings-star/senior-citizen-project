@@ -2,7 +2,7 @@
 // Full visit management: dashboard cards, search/status/date filters,
 // join with registrations for resident info, and View/Edit/Complete/Cancel/Delete actions.
 
-import { requireAuthenticated, supabase } from './supabase.js';
+import { escapeHTML, requireAuthenticated, showToast, subscribeRealtime, supabase } from './supabase.js';
 
 // ---------------------------------------------------------------------------
 // State
@@ -11,6 +11,7 @@ let allVisits = [];
 let allRegistrations = [];
 let currentMode = 'create'; // 'create' | 'edit' | 'view'
 let currentVisitId = null;
+let refreshTimer = null;
 
 // ---------------------------------------------------------------------------
 // DOM references
@@ -46,30 +47,38 @@ init();
 async function init() {
   if (!await requireAuthenticated()) return;
   attachEvents();
-  await loadRegistrations();
-  await loadVisits();
+  await Promise.all([loadRegistrations(), loadVisits()]);
 
   const registrationId = new URLSearchParams(window.location.search).get('registration_id');
   if (registrationId && allRegistrations.some((registration) => String(registration.id) === registrationId)) {
     openForm('create');
     residentSelect.value = registrationId;
   }
+  subscribeRealtime('visits-list', {
+    tables: ['visits', 'registrations'],
+    onEvent: () => {
+      clearTimeout(refreshTimer);
+      refreshTimer = window.setTimeout(() => { void loadVisits(); }, 120);
+    },
+    onStatus: (status) => { if (status === 'CHANNEL_ERROR') showToast('Live visit updates are reconnecting.', { error: true }); }
+  });
 }
 
 function attachEvents() {
-  openFormBtn.addEventListener('click', () => openForm('create'));
-  cancelBtn.addEventListener('click', closeForm);
-  saveBtn.addEventListener('click', saveVisit);
+  openFormBtn?.addEventListener('click', () => openForm('create'));
+  cancelBtn?.addEventListener('click', closeForm);
+  saveBtn?.addEventListener('click', () => void saveVisit());
 
-  searchInput.addEventListener('input', renderTable);
-  statusFilter.addEventListener('change', renderTable);
-  dateFilter.addEventListener('change', renderTable);
+  searchInput?.addEventListener('input', renderTable);
+  statusFilter?.addEventListener('change', renderTable);
+  dateFilter?.addEventListener('change', renderTable);
 
-  refreshBtn.addEventListener('click', async () => {
+  refreshBtn?.addEventListener('click', async () => {
     refreshBtn.disabled = true;
     await loadVisits();
     refreshBtn.disabled = false;
   });
+  tableBody?.addEventListener('click', (event) => { void handleRowAction(event); });
 }
 
 // ---------------------------------------------------------------------------
@@ -92,6 +101,7 @@ async function loadRegistrations() {
 }
 
 function populateResidentSelect() {
+  if (!residentSelect) return;
   residentSelect.innerHTML =
     '<option value="">Select resident...</option>' +
     allRegistrations
@@ -105,6 +115,7 @@ function populateResidentSelect() {
 }
 
 async function loadVisits() {
+  if (!tableBody) return;
   tableBody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:40px;">Loading visits...</td></tr>`;
 
   const { data, error } = await supabase
@@ -145,19 +156,20 @@ function renderCards() {
   const completedCount = allVisits.filter((v) => v.status === 'Completed').length;
   const cancelledCount = allVisits.filter((v) => v.status === 'Cancelled').length;
 
-  todayCountEl.textContent = todayCount;
-  scheduledCountEl.textContent = scheduledCount;
-  completedCountEl.textContent = completedCount;
-  cancelledCountEl.textContent = cancelledCount;
+  if (todayCountEl) todayCountEl.textContent = todayCount;
+  if (scheduledCountEl) scheduledCountEl.textContent = scheduledCount;
+  if (completedCountEl) completedCountEl.textContent = completedCount;
+  if (cancelledCountEl) cancelledCountEl.textContent = cancelledCount;
 }
 
 // ---------------------------------------------------------------------------
 // Table rendering
 // ---------------------------------------------------------------------------
 function renderTable() {
-  const searchTerm = searchInput.value.trim().toLowerCase();
-  const statusVal = statusFilter.value;
-  const dateVal = dateFilter.value;
+  if (!tableBody) return;
+  const searchTerm = searchInput?.value.trim().toLowerCase() || '';
+  const statusVal = statusFilter?.value || '';
+  const dateVal = dateFilter?.value || '';
 
   const filtered = allVisits.filter((v) => {
     const residentName = (v.registrations?.full_name || '').toLowerCase();
@@ -213,17 +225,16 @@ function renderTable() {
     )
     .join('');
 
-  tableBody.querySelectorAll('button[data-action]').forEach((btn) => {
-    btn.addEventListener('click', handleRowAction);
-  });
 }
 
 // ---------------------------------------------------------------------------
 // Row actions
 // ---------------------------------------------------------------------------
 async function handleRowAction(e) {
-  const action = e.currentTarget.dataset.action;
-  const id = e.currentTarget.dataset.id;
+  const button = e.target.closest('button[data-action]');
+  if (!button) return;
+  const action = button.dataset.action;
+  const id = button.dataset.id;
   const visit = allVisits.find((v) => String(v.id) === String(id));
   if (!visit) return;
 
@@ -246,6 +257,7 @@ async function quickStatusUpdate(id, status) {
   }
 
   await loadVisits();
+  showToast(`Visit marked ${status.toLowerCase()}.`);
 }
 
 async function deleteVisit(id) {
@@ -260,6 +272,7 @@ async function deleteVisit(id) {
   }
 
   await loadVisits();
+  showToast('Visit deleted.');
 }
 
 // ---------------------------------------------------------------------------
@@ -319,28 +332,30 @@ async function saveVisit() {
   if (!visit_time) return alert('Please select a visit time.');
 
   const payload = { registration_id, visit_date, visit_time, volunteer, status, notes };
+  const isEdit = currentMode === 'edit' && Boolean(currentVisitId);
 
+  if (saveBtn.disabled) return;
   saveBtn.disabled = true;
   saveBtn.textContent = 'Saving...';
 
-  let error;
-  if (currentMode === 'edit' && currentVisitId) {
-    ({ error } = await supabase.from('visits').update(payload).eq('id', currentVisitId));
-  } else {
-    ({ error } = await supabase.from('visits').insert(payload));
-  }
-
-  saveBtn.disabled = false;
-  saveBtn.textContent = 'Save Visit';
-
-  if (error) {
+  try {
+    let error;
+    if (isEdit) {
+      ({ error } = await supabase.from('visits').update(payload).eq('id', currentVisitId));
+    } else {
+      ({ error } = await supabase.from('visits').insert(payload));
+    }
+    if (error) throw error;
+    closeForm();
+    await loadVisits();
+    showToast(isEdit ? 'Visit updated.' : 'Visit scheduled.');
+  } catch (error) {
     console.error('Error saving visit:', error);
-    alert('Failed to save visit.');
-    return;
+    showToast('Failed to save visit.', { error: true });
+  } finally {
+    saveBtn.disabled = false;
+    saveBtn.textContent = 'Save Visit';
   }
-
-  closeForm();
-  await loadVisits();
 }
 
 // ---------------------------------------------------------------------------
@@ -371,18 +386,4 @@ function formatTime(timeStr) {
   const suffix = hour >= 12 ? 'PM' : 'AM';
   const hour12 = ((hour + 11) % 12) + 1;
   return `${hour12}:${m} ${suffix}`;
-}
-
-function escapeHTML(str) {
-  return String(str).replace(
-    /[&<>"']/g,
-    (s) =>
-      ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;',
-      }[s])
-  );
 }

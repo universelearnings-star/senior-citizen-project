@@ -1,4 +1,4 @@
-import { escapeHTML, requireAuthenticated, supabase } from "./supabase.js";
+import { escapeHTML, requireAuthenticated, showToast, subscribeRealtime, supabase } from "./supabase.js";
 
 const tableBody = document.getElementById("registrationTable");
 const searchInput = document.getElementById("searchRegistration");
@@ -30,8 +30,8 @@ function render(rows = registrations) {
 }
 
 function applyFilters() {
-    const search = searchInput.value.trim().toLowerCase();
-    const status = statusFilter.value;
+    const search = searchInput?.value.trim().toLowerCase() || "";
+    const status = statusFilter?.value || "";
 
     render(registrations.filter((registration) => {
         const searchable = [registration.full_name, registration.email, registration.phone]
@@ -43,6 +43,7 @@ function applyFilters() {
 }
 
 async function loadRegistrations() {
+    if (!tableBody) return;
     tableBody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:40px;">Loading registrations...</td></tr>';
 
     const { data, error } = await supabase
@@ -71,12 +72,13 @@ async function deleteRegistration(id) {
     }
 
     await loadRegistrations();
+    showToast("Registration deleted.");
 }
 
 function exportCSV() {
     const rows = registrations.filter((registration) => {
-        const search = searchInput.value.trim().toLowerCase();
-        const status = statusFilter.value;
+        const search = searchInput?.value.trim().toLowerCase() || "";
+        const status = statusFilter?.value || "";
         const searchable = [registration.full_name, registration.email, registration.phone].filter(Boolean).join(" ").toLowerCase();
         return (!search || searchable.includes(search)) && (!status || registration.status === status);
     });
@@ -101,14 +103,14 @@ function exportCSV() {
 }
 
 function bindEvents() {
-    searchInput.addEventListener("input", () => {
+    searchInput?.addEventListener("input", () => {
         clearTimeout(searchTimer);
         searchTimer = window.setTimeout(applyFilters, 200);
     });
-    statusFilter.addEventListener("change", applyFilters);
-    exportButton.addEventListener("click", exportCSV);
+    statusFilter?.addEventListener("change", applyFilters);
+    exportButton?.addEventListener("click", exportCSV);
 
-    tableBody.addEventListener("click", (event) => {
+    tableBody?.addEventListener("click", (event) => {
         const button = event.target.closest("button[data-action]");
         if (!button) return;
 
@@ -136,6 +138,11 @@ async function init() {
     if (!await requireAuthenticated()) return;
     bindEvents();
     await loadRegistrations();
+    subscribeRealtime("registrations-list", {
+        tables: ["registrations"],
+        onEvent: () => { void loadRegistrations(); },
+        onStatus: (status) => { if (status === "CHANNEL_ERROR") showToast("Live registration updates are reconnecting.", { error: true }); }
+    });
 }
 
 init();

@@ -167,7 +167,7 @@ new arrival section
     const $ = (selector, context = document) => context.querySelector(selector);
     const $$ = (selector, context = document) => [...context.querySelectorAll(selector)];
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const header = $('[data-header]');
+    const header = $('[data-header]') || document.getElementById('nav');
     const menuButton = $('[data-menu-button]');
     const menu = $('[data-menu]');
     let ticking = false;
@@ -235,5 +235,29 @@ new arrival section
     measureArrival();
     updateScroll();
     const form = $('[data-contact-form]');
-    form.addEventListener('submit', event => { event.preventDefault(); const message = $('.form-message', form); if (!form.checkValidity()) { form.reportValidity(); return; } message.textContent = 'Thank you. Our resident experience team will be in touch shortly.'; form.reset(); });
+
+    if (form) {
+
+        form.addEventListener('submit', event => {
+
+            event.preventDefault();
+
+            const message = $('.form-message', form);
+
+            if (!form.checkValidity()) {
+
+                form.reportValidity();
+
+                return;
+
+            }
+
+            message.textContent =
+                'Thank you. Our resident experience team will be in touch shortly.';
+
+            form.reset();
+
+        });
+
+    }
 }());

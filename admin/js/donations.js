@@ -1,130 +1,172 @@
 /* ==========================================================
-   VANPRASTH CRM
-   Donations Module
+   VANPRASTH CRM - Donations Module
 ========================================================== */
 
-import { escapeHTML, requireAuthenticated, supabase } from "./supabase.js";
+import { escapeHTML, requireAuthenticated, showToast, subscribeRealtime, supabase } from "./supabase.js";
 
 const table = document.getElementById("donationTable");
 const search = document.getElementById("searchDonation");
 const filter = document.getElementById("paymentFilter");
-const exportBtn = document.getElementById("exportDonationsCSV");
-
-const totalEl = document.getElementById("donationTotal");
-const donorEl = document.getElementById("donorCount");
-const avgEl = document.getElementById("averageDonation");
+const exportButton = document.getElementById("exportDonationsCSV");
+const totalElement = document.getElementById("donationTotal");
+const donorElement = document.getElementById("donorCount");
+const averageElement = document.getElementById("averageDonation");
+const currencyFormatter = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 });
 
 let donations = [];
+let loadRequestId = 0;
+let refreshTimer = null;
 
-async function loadDonations(){
-    table.innerHTML="<tr><td colspan='7'>Loading...</td></tr>";
-
-    const { data, error } = await supabase
-        .from("donations")
-        .select("*")
-        .order("created_at",{ascending:false});
-
-    if(error){
-        console.error(error);
-        table.innerHTML="<tr><td colspan='7'>Unable to load donations.</td></tr>";
-        return;
-    }
-
-    donations = data || [];
-    updateSummary();
-    render(donations);
+function setTableMessage(message) {
+    table.innerHTML = `<tr><td colspan="7">${escapeHTML(message)}</td></tr>`;
 }
 
-function updateSummary(){
-    const total = donations.reduce((s,d)=>s+(Number(d.amount)||0),0);
+function formatCurrency(value) {
+    return `₹${currencyFormatter.format(Number(value) || 0)}`;
+}
+
+function updateSummary() {
+    const total = donations.reduce((sum, donation) => sum + (Number(donation.amount) || 0), 0);
     const donors = donations.length;
-    const avg = donors ? total/donors : 0;
-
-    totalEl.textContent = "₹"+total.toLocaleString("en-IN");
-    donorEl.textContent = donors;
-    avgEl.textContent = "₹"+Math.round(avg).toLocaleString("en-IN");
+    totalElement.textContent = formatCurrency(total);
+    donorElement.textContent = String(donors);
+    averageElement.textContent = formatCurrency(donors ? total / donors : 0);
 }
 
-function render(rows){
-    table.innerHTML="";
+async function loadDonations() {
+    const requestId = ++loadRequestId;
+    table.setAttribute("aria-busy", "true");
+    setTableMessage("Loading donations...");
 
-    if(rows.length===0){
-        table.innerHTML="<tr><td colspan='7'>No donations found.</td></tr>";
+    try {
+        const { data, error } = await supabase
+            .from("donations")
+            .select("id, full_name, donor_name, email, phone, amount, method, preferred_method, created_at")
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+        if (requestId !== loadRequestId) return;
+
+        donations = data || [];
+        updateSummary();
+        applyFilters();
+    } catch (error) {
+        console.error("Unable to load donations:", error);
+        if (requestId === loadRequestId) {
+            donations = [];
+            updateSummary();
+            setTableMessage("Unable to load donations. Please refresh and try again.");
+        }
+    } finally {
+        if (requestId === loadRequestId) table.setAttribute("aria-busy", "false");
+    }
+}
+
+function render(rows) {
+    if (!rows.length) {
+        setTableMessage("No donations found.");
         return;
     }
 
-    rows.forEach(d=>{
-        const tr=document.createElement("tr");
-        tr.innerHTML=`
-        <td>${escapeHTML(d.full_name||d.donor_name||"-")}</td>
-        <td>${escapeHTML(d.email||"-")}</td>
-        <td>${escapeHTML(d.phone||"-")}</td>
-        <td>₹${Number(d.amount||0).toLocaleString("en-IN")}</td>
-        <td>${escapeHTML(d.method||d.preferred_method||"-")}</td>
-        <td>${d.created_at?new Date(d.created_at).toLocaleDateString():"-"}</td>
-        <td><button class="deleteBtn" data-id="${d.id}">Delete</button></td>`;
-        table.appendChild(tr);
-    });
-
-    document.querySelectorAll(".deleteBtn").forEach(btn=>{
-        btn.onclick = async ()=>{
-            if(!confirm("Delete this donation?")) return;
-            const { error } = await supabase.from("donations").delete().eq("id",btn.dataset.id);
-            if(error){
-                alert("Delete failed.");
-                return;
-            }
-            loadDonations();
-        };
-    });
+    table.innerHTML = rows.map((donation) => {
+        const donor = donation.full_name || donation.donor_name || "-";
+        const method = donation.method || donation.preferred_method || "-";
+        const date = donation.created_at ? new Date(donation.created_at).toLocaleDateString("en-IN") : "-";
+        return `<tr>
+            <td>${escapeHTML(donor)}</td>
+            <td>${escapeHTML(donation.email || "-")}</td>
+            <td>${escapeHTML(donation.phone || "-")}</td>
+            <td>${formatCurrency(donation.amount)}</td>
+            <td>${escapeHTML(method)}</td>
+            <td>${escapeHTML(date)}</td>
+            <td><button class="deleteBtn" type="button" data-id="${escapeHTML(donation.id)}" aria-label="Delete donation from ${escapeHTML(donor)}">Delete</button></td>
+        </tr>`;
+    }).join("");
 }
 
-function applyFilters(){
-    const q = search.value.toLowerCase();
-    const method = filter.value;
-
-    const rows = donations.filter(d=>{
-        const text = `${d.full_name||d.donor_name||""} ${d.email||""} ${d.phone||""}`.toLowerCase();
-        const methodOk = !method || (d.method===method || d.preferred_method===method);
-        return text.includes(q) && methodOk;
+function applyFilters() {
+    const query = search.value.trim().toLowerCase();
+    const selectedMethod = filter.value;
+    const rows = donations.filter((donation) => {
+        const searchable = `${donation.full_name || donation.donor_name || ""} ${donation.email || ""} ${donation.phone || ""}`.toLowerCase();
+        const matchesMethod = !selectedMethod || donation.method === selectedMethod || donation.preferred_method === selectedMethod;
+        return searchable.includes(query) && matchesMethod;
     });
-
     render(rows);
 }
 
-function exportCSV(){
-    if(!donations.length) return;
+async function deleteDonation(button) {
+    const id = button.dataset.id;
+    if (!id || !window.confirm("Delete this donation?")) return;
 
-    const header=["Donor","Email","Phone","Amount","Method","Date"];
-    const body=donations.map(d=>[
-        d.full_name||d.donor_name||"",
-        d.email||"",
-        d.phone||"",
-        d.amount||0,
-        d.method||d.preferred_method||"",
-        d.created_at||""
+    const originalLabel = button.textContent;
+    button.disabled = true;
+    button.textContent = "Deleting...";
+
+    try {
+        const { error } = await supabase.from("donations").delete().eq("id", id);
+        if (error) throw error;
+        await loadDonations();
+        showToast("Donation deleted.");
+    } catch (error) {
+        console.error("Unable to delete donation:", error);
+        window.alert("The donation could not be deleted. Please try again.");
+        button.disabled = false;
+        button.textContent = originalLabel;
+    }
+}
+
+function exportCSV() {
+    if (!donations.length) {
+        window.alert("There are no donations to export.");
+        return;
+    }
+
+    const rows = donations.map((donation) => [
+        donation.full_name || donation.donor_name || "",
+        donation.email || "",
+        donation.phone || "",
+        donation.amount || 0,
+        donation.method || donation.preferred_method || "",
+        donation.created_at || ""
     ]);
-
-    const csv=[header,...body].map(row => row.map(csvCell).join(",")).join("\n");
-
-    const blob=new Blob([csv],{type:"text/csv"});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement("a");
-    a.href=url;
-    a.download="donations.csv";
-    a.click();
-    URL.revokeObjectURL(url);
+    const csv = [["Donor", "Email", "Phone", "Amount", "Method", "Date"], ...rows]
+        .map((row) => row.map(csvCell).join(","))
+        .join("\n");
+    const url = URL.createObjectURL(new Blob([`\ufeff${csv}`], { type: "text/csv;charset=utf-8" }));
+    const link = Object.assign(document.createElement("a"), { href: url, download: "donations.csv" });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 0);
 }
 
-search.addEventListener("input",applyFilters);
-filter.addEventListener("change",applyFilters);
-exportBtn.addEventListener("click",exportCSV);
-
-function csvCell(value){
-    return `"${String(value ?? "").replaceAll('"','""')}"`;
+function csvCell(value) {
+    return `"${String(value ?? "").replaceAll('"', '""')}"`;
 }
 
-(async()=>{
-    if(!await requireAuthenticated()) return;
+function initialise() {
+    if (!table || !search || !filter || !exportButton) return;
+    table.setAttribute("aria-live", "polite");
+    search.addEventListener("input", applyFilters);
+    filter.addEventListener("change", applyFilters);
+    exportButton.addEventListener("click", exportCSV);
+    table.addEventListener("click", (event) => {
+        const button = event.target.closest(".deleteBtn");
+        if (button) void deleteDonation(button);
+    });
+}
+
+(async () => {
+    if (!await requireAuthenticated()) return;
+    initialise();
     await loadDonations();
+    subscribeRealtime("donations-list", {
+        tables: ["donations"],
+        onEvent: () => {
+            clearTimeout(refreshTimer);
+            refreshTimer = window.setTimeout(() => { void loadDonations(); }, 120);
+        },
+        onStatus: (status) => { if (status === "CHANNEL_ERROR") showToast("Live donation updates are reconnecting.", { error: true }); }
+    });
 })();

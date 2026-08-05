@@ -5,6 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Settings — Vanprasth CRM</title>
 <link rel="stylesheet" href="css/admin.css">
+<script>
+    (function () {
+        const fallback = '#63b27b';
+        const color = localStorage.getItem('vanprasthThemeColor') || fallback;
+        if (!/^#[0-9a-f]{6}$/i.test(color)) return;
+        const mix = (target, weight) => {
+            const channels = [0, 2, 4].map((index) => {
+                const from = parseInt(color.slice(index + 1, index + 3), 16);
+                const to = parseInt(target.slice(index + 1, index + 3), 16);
+                return Math.round(from + (to - from) * weight).toString(16).padStart(2, '0');
+            });
+            return `#${channels.join('')}`;
+        };
+        const root = document.documentElement;
+        root.style.setProperty('--accent', color);
+        root.style.setProperty('--accent2', mix('#ffffff', .22));
+        root.style.setProperty('--accent-hover', mix('#000000', .18));
+        root.style.setProperty('--focus-color', mix('#ffffff', .28));
+        root.classList.toggle('compact-sidebar', localStorage.getItem('vanprasthCompactSidebar') === 'true');
+    }());
+</script>
 <style>
 /* ==========================================================
    SETTINGS MODULE (extends existing design system)
@@ -391,15 +412,15 @@ button:disabled{
                         <div>
                             <div class="field-group" style="margin-bottom:8px;">
                                 <label for="logoInput">Logo</label>
-                                <input type="file" id="logoInput" accept="image/png,image/jpeg,image/svg+xml,image/webp">
+                                <input type="file" id="logoInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" aria-describedby="logoInputHint">
                             </div>
-                            <small class="hint">PNG, JPG, WEBP or SVG. Square images work best.</small>
+                            <small class="hint" id="logoInputHint">PNG, JPG, WEBP or SVG. Square images work best.</small>
                         </div>
                     </div>
 
                     <div class="field-group">
                         <label for="websiteName">Website Name</label>
-                        <input type="text" id="websiteName" placeholder="Vanprasth CRM">
+                        <input type="text" id="websiteName" placeholder="Vanprasth CRM" required autocomplete="organization">
                     </div>
 
                     <div class="panel-actions">
@@ -416,29 +437,29 @@ button:disabled{
                     <div class="field-row">
                         <div class="field-group">
                             <label for="smtpHost">Host</label>
-                            <input type="text" id="smtpHost" placeholder="smtp.example.com">
+                            <input type="text" id="smtpHost" placeholder="smtp.example.com" autocomplete="url">
                         </div>
                         <div class="field-group">
                             <label for="smtpPort">Port</label>
-                            <input type="number" id="smtpPort" placeholder="587">
+                            <input type="number" id="smtpPort" placeholder="587" min="1" max="65535" inputmode="numeric">
                         </div>
                     </div>
 
                     <div class="field-row">
                         <div class="field-group">
                             <label for="smtpUsername">Username</label>
-                            <input type="text" id="smtpUsername" placeholder="notifications@vanprasth.org">
+                            <input type="text" id="smtpUsername" placeholder="notifications@vanprasth.org" autocomplete="username">
                         </div>
                         <div class="field-group">
                             <label for="smtpPassword">Password</label>
-                            <input type="password" id="smtpPassword" placeholder="••••••••">
+                            <input type="password" id="smtpPassword" placeholder="••••••••" autocomplete="new-password">
                         </div>
                     </div>
 
                     <div class="field-row">
                         <div class="field-group">
                             <label for="smtpFromEmail">From Email</label>
-                            <input type="email" id="smtpFromEmail" placeholder="no-reply@vanprasth.org">
+                            <input type="email" id="smtpFromEmail" placeholder="no-reply@vanprasth.org" autocomplete="email">
                         </div>
                         <div class="field-group">
                             <label for="smtpEncryption">Encryption</label>
@@ -463,17 +484,17 @@ button:disabled{
 
                     <div class="field-group">
                         <label for="currentPassword">Current Password</label>
-                        <input type="password" id="currentPassword" placeholder="••••••••">
+                        <input type="password" id="currentPassword" placeholder="••••••••" autocomplete="current-password">
                     </div>
 
                     <div class="field-row">
                         <div class="field-group">
                             <label for="newPassword">New Password</label>
-                            <input type="password" id="newPassword" placeholder="••••••••">
+                            <input type="password" id="newPassword" placeholder="••••••••" autocomplete="new-password" minlength="8">
                         </div>
                         <div class="field-group">
                             <label for="confirmPassword">Confirm New Password</label>
-                            <input type="password" id="confirmPassword" placeholder="••••••••">
+                            <input type="password" id="confirmPassword" placeholder="••••••••" autocomplete="new-password" minlength="8">
                         </div>
                     </div>
                     <small class="hint">Minimum 8 characters.</small>
@@ -503,7 +524,7 @@ button:disabled{
                             <span class="desc">Reduce sidebar padding on smaller screens.</span>
                         </div>
                         <label class="switch">
-                            <input type="checkbox" id="compactSidebarToggle">
+                            <input type="checkbox" id="compactSidebarToggle" aria-label="Enable compact sidebar">
                             <span class="slider"></span>
                         </label>
                     </div>
@@ -532,7 +553,7 @@ button:disabled{
                     <h2>Restore</h2>
                     <p class="section-desc">Restore data from a previously downloaded backup file. This will overwrite existing records with matching IDs.</p>
 
-                    <div class="dropzone" id="restoreDropzone">
+                    <div class="dropzone" id="restoreDropzone" role="button" tabindex="0" aria-label="Choose a JSON backup file to restore">
                         <p id="restoreDropzoneText">Drag a backup file here, or click to browse</p>
                         <input type="file" id="restoreInput" accept="application/json">
                     </div>
@@ -557,8 +578,8 @@ button:disabled{
 </div>
 
 <!-- Confirm modal (reused for password / restore / reset) -->
-<div class="modal-overlay hidden" id="confirmModal">
-    <div class="modal">
+<div class="modal-overlay hidden" id="confirmModal" role="presentation">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle" aria-describedby="confirmModalBody">
         <h2 id="confirmModalTitle">Are you sure?</h2>
         <p class="section-desc" id="confirmModalBody">This action cannot be undone.</p>
         <div class="modal-actions">
@@ -568,7 +589,7 @@ button:disabled{
     </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module" src="js/settings.js"></script>
 </body>

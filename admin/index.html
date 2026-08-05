@@ -6,6 +6,27 @@
     <meta name='viewport' content='width=device-width,initial-scale=1.0'>
     <title>Vanprasth CRM Dashboard</title>
     <link rel='stylesheet' href='css/admin.css'>
+    <script>
+        (function () {
+            const fallback = '#63b27b';
+            const color = localStorage.getItem('vanprasthThemeColor') || fallback;
+            if (!/^#[0-9a-f]{6}$/i.test(color)) return;
+            const mix = (target, weight) => {
+                const channels = [0, 2, 4].map((index) => {
+                    const from = parseInt(color.slice(index + 1, index + 3), 16);
+                    const to = parseInt(target.slice(index + 1, index + 3), 16);
+                    return Math.round(from + (to - from) * weight).toString(16).padStart(2, '0');
+                });
+                return `#${channels.join('')}`;
+            };
+            const root = document.documentElement;
+            root.style.setProperty('--accent', color);
+            root.style.setProperty('--accent2', mix('#ffffff', .22));
+            root.style.setProperty('--accent-hover', mix('#000000', .18));
+            root.style.setProperty('--focus-color', mix('#ffffff', .28));
+            root.classList.toggle('compact-sidebar', localStorage.getItem('vanprasthCompactSidebar') === 'true');
+        }());
+    </script>
 </head>
 
 <body>
